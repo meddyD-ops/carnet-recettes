@@ -1,0 +1,219 @@
+/* Recettes du carnet.
+   Pour ajouter une recette : copier un bloc, changer l'id (unique, sans accent ni espace).
+   Ingrédients : "quantité|suite du texte" pour qu'ils se recalculent avec les portions
+   (quantité "10-20" pour une fourchette), ou texte simple sans "|" pour ne pas recalculer.
+   img: null affiche un cadre "photo à venir". */
+window.RECETTES = [
+{
+  id: "tacos-camaron", titre: "Tacos de camarón",
+  sous: "Crevettes marinées et flambées, chou rouge, sauce crémeuse et guacamole",
+  cat: "Plats", cuisine: "Mexique", tags: ["crevettes", "flambé", "tacos"],
+  img: "img/tacos-camaron.jpg", pdf: "fiches/tacos-camaron.pdf",
+  portions: { n: 4, u: "parts", note: "environ 12 tacos" }, total: 35,
+  temps: [["5 à 20 min", "Marinade"], ["15 min", "Préparation"], ["2 à 4 min", "Cuisson"]],
+  nutri: [530, 31, 27, 38, 8], nutriNote: "Par part, sauce crémeuse et guacamole inclus, à titre indicatif.",
+  ingr: [
+    ["Crevettes et marinade", ["500|g de grosses crevettes décortiquées (crues ou déjà cuites)", "2|citrons verts (jus)", "2|gousses d'ail, hachées", "1|c. à café de paprika fumé", "0.5|c. à café de cumin moulu", "2|c. à soupe d'huile d'olive", "0.5|c. à café de sel", "3|c. à soupe de tequila ou de mezcal (flambage)"]],
+    ["Sauce crémeuse", ["4|c. à soupe de crème fraîche épaisse", "1|citron vert (jus)", "2|c. à soupe de mayonnaise"]],
+    ["Garnitures et dressage", ["12|tortillas de maïs (voir fiche dédiée, ou du commerce)", "2|tasses de chou rouge finement émincé (à défaut, oignon rouge finement ciselé)", "0.25|tasse de coriandre fraîche, ciselée", "1|portion de guacamole maison (voir fiche dédiée)"]]
+  ],
+  etapes: [
+    ["La marinade", [
+      ["Mariner les crevettes", "Mélange les crevettes avec le jus de citron, l'ail, le paprika fumé, le cumin, l'huile et le sel. Couvre et laisse reposer au frais : 15 à 20 min si crevettes crues, 5 à 10 min maximum si déjà cuites (l'acidité les rend caoutchouteuses au-delà).", 900]]],
+    ["La sauce et les garnitures", [
+      ["Préparer la sauce crémeuse", "Mélange la crème fraîche, le jus de citron vert et la mayonnaise dans un bol. Sale légèrement et réserve au frais."],
+      ["Préparer le chou", "Émince finement le chou rouge (ou l'oignon rouge selon disponibilité). Réserve."]]],
+    ["La cuisson", [
+      ["Cuire ou réchauffer les crevettes", "Chauffe une poêle bien chaude avec un filet d'huile, feu vif. Crevettes crues : cuis 1 à 2 min de chaque côté jusqu'à ce qu'elles soient roses et cuites à cœur. Crevettes déjà cuites : 30 à 45 secondes par côté seulement, juste pour réchauffer et légèrement caraméliser, sans plus."],
+      ["Flamber", "Retire la poêle du feu. Verse la tequila ou le mezcal, remets sur le feu et incline légèrement la poêle pour enflammer (ou utilise un briquet long). Laisse les flammes s'éteindre naturellement, 10 à 15 secondes. Éloigne hotte, rideaux et cheveux ; ne flambe jamais sous une hotte allumée."],
+      ["Chauffer les tortillas", "Passe les tortillas 20 à 30 secondes de chaque côté dans une poêle sèche bien chaude, ou directement sur une flamme."],
+      ["Dresser", "Garnis chaque tortilla d'une cuillère de guacamole, puis de chou et de crevettes. Arrose généreusement de sauce crémeuse. Ajoute la coriandre par-dessus."]]]
+  ],
+  astuces: ["Marinade : temps différent selon crevettes crues (15-20 min) ou déjà cuites (5-10 min max).", "Crevettes déjà cuites : ne jamais les recuire comme des crevettes crues, juste les réchauffer 30 à 45 sec par côté.", "Le mezcal apporte une note fumée qui se marie bien avec le paprika ; la tequila blanco reste plus neutre.", "Chou rouge et oignon rouge sont interchangeables selon ce qu'il y a sous la main."],
+  avec: ["guacamole", "tortillas", "tacos-arrachera"]
+},
+{
+  id: "tacos-arrachera", titre: "Tacos de arrachera",
+  sous: "Bavette marinée grillée, sauce crémeuse et guacamole",
+  cat: "Plats", cuisine: "Mexique", tags: ["bœuf", "viande", "tacos", "marinade"],
+  img: "img/tacos-arrachera.jpg", pdf: "fiches/tacos-arrachera.pdf",
+  portions: { n: 4, u: "parts", note: "environ 12 tacos" }, total: 120,
+  temps: [["1h30 à 4h", "Marinade"], ["15 min", "Préparation"], ["5 min", "Cuisson"], ["5 min", "Repos viande"]],
+  nutri: [780, 42, 50, 40, 7], nutriNote: "Par part, sauce crémeuse et guacamole inclus, à titre indicatif.",
+  ingr: [
+    ["Viande et marinade", ["600|g de bavette d'aloyau", "3|gousses d'ail", "1|orange (jus)", "1|citron vert (jus)", "1|c. à café de cumin moulu", "1|c. à café d'origan", "3|c. à soupe d'huile d'olive", "1|c. à café de sel, poivre"]],
+    ["Sauce crémeuse", ["4|c. à soupe de crème fraîche épaisse", "1|citron vert (jus)", "2|c. à soupe de mayonnaise"]],
+    ["Garnitures et dressage", ["12|tortillas de maïs (voir fiche dédiée, ou du commerce)", "1|oignon blanc, ciselé", "0.5|bouquet de coriandre fraîche", "2|citrons verts, en quartiers", "4|radis, émincés", "1|portion de guacamole maison (voir fiche dédiée)"]]
+  ],
+  etapes: [
+    ["La marinade", [
+      ["Préparer la marinade", "Mélange l'ail, le jus d'orange, le jus de citron vert, le cumin, l'origan, l'huile d'olive, le sel et le poivre dans un plat."],
+      ["Mariner la viande", "Plonge la bavette dans la marinade, enrobe bien des deux côtés. Couvre et laisse reposer au frais 1h30 minimum, 4h maximum (au-delà, l'acidité commence à cuire la viande et la texture devient pâteuse).", 5400]]],
+    ["La sauce et le dressage", [
+      ["Préparer la sauce crémeuse", "Mélange la crème fraîche, le jus de citron vert et la mayonnaise dans un bol. Sale légèrement et réserve au frais."],
+      ["Sortir la viande", "Sors la bavette du frigo 20 à 30 min avant cuisson pour qu'elle revienne à température ambiante.", 1500]]],
+    ["La cuisson", [
+      ["Griller la viande", "Chauffe une poêle en fonte ou un grill à feu très vif, jusqu'à ce qu'il fume légèrement. Saisis la bavette 2 à 3 min de chaque côté pour une cuisson saignante à point.", 150],
+      ["Laisser reposer", "Sors la viande de la poêle, couvre de papier alu et laisse reposer 5 min avant de trancher.", 300],
+      ["Trancher", "Coupe la bavette en fines lamelles, toujours perpendiculairement aux fibres de la viande (essentiel pour la tendreté), puis en lanières pour le taco."],
+      ["Chauffer les tortillas", "Passe les tortillas 20 à 30 secondes de chaque côté dans une poêle sèche bien chaude, ou directement sur une flamme."],
+      ["Dresser", "Garnis chaque tortilla d'une cuillère de guacamole, puis de viande. Arrose de sauce crémeuse, parsème d'oignon et de coriandre. Ajoute les radis si désiré. Sers avec les citrons verts pour arroser au moment de manger."]]]
+  ],
+  astuces: ["La sauce crémeuse est la même que celle des tacos camarón, elle fonctionne tout aussi bien sur la bavette.", "Le guacamole se prépare peu avant le service pour éviter qu'il ne brunisse (voir fiche dédiée).", "Trancher perpendiculairement aux fibres est le geste le plus important pour la tendreté de la bavette.", "Marinade trop longue (au-delà de 4h) : l'acidité du citron et de l'orange rend la texture pâteuse."],
+  avec: ["guacamole", "tortillas", "tacos-camaron"]
+},
+{
+  id: "guacamole", titre: "Guacamole maison",
+  sous: "Simple et frais, à préparer minute",
+  cat: "Apéro", cuisine: "Mexique", tags: ["avocat", "végé", "sans cuisson", "rapide"],
+  img: "img/guacamole.jpg", pdf: "fiches/guacamole.pdf",
+  portions: { n: 4, u: "parts", note: "environ 300 g" }, total: 10,
+  temps: [["10 min", "Préparation"]],
+  nutri: [150, 2, 14, 8, 6], nutriNote: "Par part, à titre indicatif.",
+  ingr: [
+    ["Guacamole", ["3|avocats bien mûrs", "1|citron vert (jus)", "0.5|oignon rouge, très finement ciselé", "1|tomate, épépinée et coupée en petits dés", "2|c. à soupe de coriandre fraîche, ciselée", "1|gousse d'ail, hachée finement (optionnel)", "0.5|piment jalapeño frais, épépiné et haché (optionnel)", "0.5|c. à café de sel, 1 pincée de poivre"]]
+  ],
+  etapes: [
+    ["", [
+      ["Préparer les avocats", "Coupe les avocats en deux, retire les noyaux (garde-en un), récupère la chair à la cuillère dans un saladier."],
+      ["Écraser", "Écrase grossièrement les avocats à la fourchette, en gardant un peu de texture (évite une purée trop lisse)."],
+      ["Assembler", "Ajoute le jus de citron, l'oignon rouge, la tomate, la coriandre, l'ail et le piment. Mélange délicatement."],
+      ["Assaisonner", "Assaisonne avec le sel et le poivre. Goûte et ajuste (sel, citron, piment selon le goût)."]]]
+  ],
+  astuces: ["À préparer peu avant le service pour éviter l'oxydation.", "Pour patienter : filme au contact directement sur la surface (le film doit toucher le guacamole, pas d'air) et garde un noyau dedans, ça limite le brunissement.", "Goûte et ajuste le sel et le citron en dernier, selon le goût."],
+  avec: ["tacos-arrachera", "tacos-camaron"]
+},
+{
+  id: "tortillas", titre: "Tortillas de maïs maison",
+  sous: "À base de masa harina, sans levure ni œuf",
+  cat: "Bases", cuisine: "Mexique", tags: ["maïs", "végé", "fait maison", "pâte"],
+  img: "img/tortillas.jpg", pdf: "fiches/tortillas.pdf",
+  portions: { n: 12, u: "tortillas" }, total: 35,
+  temps: [["15 min", "Repos pâte"], ["15 min", "Préparation"], ["1 à 1,5 min", "Cuisson / tortilla"]],
+  nutri: [75, 2, 1, 15, 1.5], nutriNote: "Par tortilla, à titre indicatif.",
+  ingr: [
+    ["Pâte", ["250|g de masa harina (farine de maïs nixtamalisée)", "300|ml d'eau tiède", "0.5|c. à café de sel"]]
+  ],
+  etapes: [
+    ["", [
+      ["Mélanger la pâte", "Dans un saladier, mélange la masa harina et le sel. Ajoute l'eau petit à petit en mélangeant à la main ou à la cuillère."],
+      ["Pétrir", "Pétris 1 à 2 min jusqu'à obtenir une pâte souple, non collante, qui se tient comme de la pâte à modeler. Si trop sèche, ajoute un peu d'eau ; si trop collante, un peu de masa harina."],
+      ["Laisser reposer", "Couvre la pâte d'un torchon humide ou de film plastique et laisse reposer 15 min, cela facilite l'étape suivante.", 900],
+      ["Diviser en boules", "Divise la pâte en 12 boules égales (environ la taille d'une balle de golf). Garde sous un torchon humide pendant le façonnage pour éviter qu'elles ne sèchent."],
+      ["Aplatir", "Place une boule entre deux feuilles de papier sulfurisé ou de film plastique. Aplatis à la presse à tortillas ou au rouleau à pâtisserie jusqu'à un disque fin d'environ 2 à 3 mm."],
+      ["Cuire", "Chauffe une poêle ou un comal à feu moyen-vif, sans matière grasse. Cuis chaque tortilla 30 à 45 secondes du premier côté, jusqu'à ce que des petites taches dorées apparaissent, puis retourne et cuis 45 à 60 secondes de l'autre côté. Elle doit légèrement gonfler par endroits."],
+      ["Réserver au chaud", "Empile les tortillas cuites dans un torchon propre ou une tortillera pour les garder souples et chaudes jusqu'au service."]]]
+  ],
+  astuces: ["La masa harina se trouve en épicerie latino-américaine, magasin bio bien fourni, ou en ligne (marques Maseca ou Minsa). Ne pas confondre avec la maïzena ou la polenta, qui ne fonctionnent pas pour les tortillas.", "Sans presse à tortillas : un rouleau à pâtisserie entre deux feuilles de papier sulfurisé fonctionne bien.", "Garde la pâte et les boules sous un torchon humide en permanence pendant le façonnage, elles sèchent vite.", "Les tortillas se congèlent bien, séparées par du papier sulfurisé entre chacune."],
+  avec: ["tacos-camaron", "tacos-arrachera"]
+},
+{
+  id: "curry-vert", titre: "Curry vert de crevettes",
+  sous: "Version relevée, avec poivron et courgette",
+  cat: "Plats", cuisine: "Thaïlande", tags: ["crevettes", "coco", "épicé", "riz"],
+  img: "img/curry-vert.jpg", pdf: "fiches/curry-vert.pdf",
+  portions: { n: 4, u: "parts", note: "avec du riz basmati" }, total: 35,
+  temps: [["35 min", "Préparation"]],
+  nutri: [675, 33, 30, 68, 4], nutriNote: "Par personne, riz inclus, à titre indicatif.",
+  ingr: [
+    ["", ["500|g de crevettes crues et décortiquées", "1|oignon", "3|oignons verts", "2|gousses d'ail", "1|morceau de gingembre frais (environ 2 cm)", "1|c. à soupe de citronnelle hachée surgelée", "0.5|c. à café de zeste de combava (facultatif)", "1|poivron (rouge de préférence)", "1|courgette moyenne", "1|tomate", "1|c. à soupe de pâte de curry vert", "400|ml de lait de coco (1 boîte)", "1-2|c. à soupe de nuoc-mam", "1|c. à café de sucre roux", "3|c. à soupe d'huile", "1|bouquet de basilic thaï ou de coriandre", "280|g de riz basmati (70 g par personne, cru)", "0.5|citron vert", "Poivre"]]
+  ],
+  etapes: [
+    ["", [
+      ["Préparer les ingrédients", "Hache finement l'oignon, l'ail et les oignons verts. Râpe le gingembre. Coupe la tomate en morceaux, le poivron et la courgette en bâtonnets ou demi-lunes d'environ 1 cm. Hache la coriandre. Ouvre la boîte de lait de coco sans l'avoir secouée."],
+      ["Frire la pâte dans la crème de coco", "Dans une casserole, chauffe 1 cuillère à soupe d'huile et fais dorer les oignons verts, le gingembre et l'ail 1 minute. Ajoute la partie épaisse du dessus de la boîte de lait de coco et la pâte de curry vert. Fais revenir 2 à 3 minutes en remuant, jusqu'à ce que l'huile ressorte.", 150],
+      ["Préparer la sauce", "Verse le reste du lait de coco. Ajoute la citronnelle (sans la décongeler), le zeste de combava et le sucre. Laisse mijoter doucement 10 minutes. Mets la sauce de côté.", 600],
+      ["Cuire les légumes, puis les crevettes", "Dans une grande poêle, chauffe 2 cuillères à soupe d'huile. Fais revenir l'oignon et le poivron 3 à 4 minutes. Ajoute la courgette et cuis 2 minutes. Ajoute les crevettes jusqu'à ce qu'elles rosissent (2 à 3 minutes), puis la tomate. Mélange."],
+      ["Assembler et assaisonner", "Verse la sauce dans la poêle et laisse mijoter 5 minutes à feu doux : la courgette doit rester légèrement croquante. Ajoute 1 cuillère à soupe de nuoc-mam, goûte, puis rajoutes-en si besoin. Poivre. Hors du feu, ajoute le jus du citron vert.", 300],
+      ["Servir", "Sers bien chaud avec le basilic thaï ou la coriandre fraîche, et du riz basmati."]]]
+  ],
+  astuces: ["Le nuoc-mam remplace le sel : ajoute-le petit à petit en goûtant.", "Ne secoue pas la boîte de lait de coco, la crème épaisse doit rester au-dessus.", "Si la sauce est trop liquide, laisse réduire 2 à 3 minutes à découvert."],
+  source: "Inspirée de la recette d'ileauxepices.com, adaptée avec poivron, courgette et assaisonnement thaï.",
+  avec: []
+},
+{
+  id: "linguine", titre: "Linguine aux crevettes, mascarpone et citron",
+  sous: "Pâtes crémeuses et acidulées, au vin blanc",
+  cat: "Plats", cuisine: "Italie", tags: ["crevettes", "pâtes", "citron"],
+  img: "img/linguine.jpg", pdf: "fiches/linguine.pdf",
+  portions: { n: 4, u: "parts", note: "copieuses" }, total: 30,
+  temps: [["15 min", "Préparation"], ["15 min", "Cuisson"], ["5 min", "Crevettes"]],
+  nutri: [780, 31, 36, 77, 3], nutriNote: "Par part, pour 300 g de crevettes décortiquées, à titre indicatif.",
+  ingr: [
+    ["Pâtes et crevettes", ["400|g de linguine (Garofalo conseillées)", "300|g de crevettes crues (gambas), décortiquées avec la queue (environ 500 g entières)", "1|échalote, finement hachée", "40|g de beurre + 1 filet d'huile", "25|cl de vin blanc sec"]],
+    ["Mascarpone et citron", ["240|g de mascarpone, en deux fois : 130 g pour le bol, 110 g pour la sauce", "1.5|gros citron jaune non traité (2 s'ils sont petits) : jus et zeste"]],
+    ["Finition", ["Quelques feuilles de persil plat", "Sel, poivre"]]
+  ],
+  etapes: [
+    ["", [
+      ["Crevettes", "Retire la queue (et la tête ou la carapace s'il y en a) en gardant les queues, enlève la veine noire. Coupe peu : petites crevettes entières, grosses gambas en 2 ou 3 morceaux. Sèche-les bien au papier absorbant. Possible jusqu'à 30 min avant, couvert au frigo."],
+      ["Pâtes", "Porte une grande casserole d'eau à ébullition, sale bien (environ 10 g par litre), puis cuis les linguine selon le temps indiqué sur le paquet, en remuant de temps en temps. Lance le beurre aux queues quand il reste environ 10 min."],
+      ["Mascarpone citronné", "Dans un grand saladier, mélange 130 g de mascarpone avec le jus du citron et les 2/3 du zeste, une pincée de sel et du poivre. Détends avec 2 c. à soupe d'eau de cuisson pour obtenir une crème lisse."]]],
+    ["Sauce et assemblage", [
+      ["Saisir les crevettes", "Dans une sauteuse à feu vif (10-11 sur 14, sans boost), fais chauffer 20 g de beurre avec un filet d'huile. Fais revenir les queues 2 à 3 min en les écrasant à la spatule, puis sors-les à l'écumoire. Ajoute les crevettes sans les tasser, sale et poivre bien, et cuis 1 min 30 à 2 min sans y toucher la première minute : retire-les dans une assiette dès qu'elles sont roses et presque opaques, le cœur encore un peu translucide."],
+      ["Sauce", "Baisse à feu moyen (6-7), ajoute les 20 g de beurre restants et l'échalote, laisse-la colorer. Verse le vin blanc, gratte les sucs au fond et laisse réduire de moitié (environ 2 min). Baisse le feu, ajoute les 110 g de mascarpone restants, puis remets les crevettes 30 s, juste pour les réchauffer. Coupe le feu, sale, goûte, poivre et ajoute le persil haché."],
+      ["Assembler", "Égoutte les pâtes en gardant une tasse d'eau de cuisson. Verse-les aussitôt dans le saladier et mélange vivement en ajoutant l'eau petit à petit, jusqu'à ce que les pâtes soient nappées et brillantes. Ajoute les crevettes et leur sauce, le reste du zeste, goûte et ajuste le sel si besoin. Sers tout de suite bien chaud."]]]
+  ],
+  astuces: ["Pâtes et crevettes se cuisent au dernier moment, juste avant de servir.", "Crevettes saisies seules puis réservées : elles dorent et restent tendres au lieu de devenir caoutchouteuses.", "Le mascarpone est très doux et absorbe le sel : sale à chaque étape (eau, crème citronnée, crevettes, sauce) et goûte avant de servir.", "Agrumes : orange, clémentine ou pomelo rose, à la place du citron ou en mélange.", "Version de fête : homard ou langoustines à la place des crevettes."],
+  source: "Recette d'après Un déjeuner de soleil (undejeunerdesoleil.com). Ajustements : crevettes séchées et saisies seules en premier dans un beurre aux queues, échalote cuite ensuite dans leurs sucs, vin réduit de moitié, mascarpone détendu à l'eau de cuisson, zeste en partie gardé pour la finition.",
+  avec: []
+},
+{
+  id: "lasagnes", titre: "Lasagnes bolognaise à la pancetta",
+  sous: "Ragù mijoté, béchamel à la muscade et parmesan",
+  cat: "Plats", cuisine: "Italie", tags: ["bœuf", "viande", "four", "mijoté", "pâtes"],
+  img: "img/lasagnes.jpg", pdf: "fiches/lasagnes.pdf",
+  portions: { n: 6, u: "parts" }, total: 130,
+  temps: [["30 min", "Préparation"], ["30 min", "Mijotage"], ["35 min", "Four"], ["15 min", "Repos"]],
+  nutri: [695, 37, 36, 53, 3], nutriNote: "Par part, à titre indicatif.",
+  ingr: [
+    ["Pour le ragù", ["300|g de bœuf haché", "150|g de chair à saucisse", "100|g de pancetta en tranches fines", "1|oignon", "2|carottes", "1|branche de céleri", "2|c. à soupe de concentré de tomate", "15|cl de vin rouge", "400|ml de sauce tomate toute faite", "20|cl de lait", "2|feuilles de laurier", "1|carré de chocolat noir 70 % (optionnel)", "1|croûte de parmesan propre (optionnel)"]],
+    ["Pour la béchamel", ["70|cl de lait", "50|g de beurre", "50|g de farine", "1|belle pincée de noix de muscade", "30|g de parmesan râpé, poivre"]],
+    ["Pour le montage", ["250|g de feuilles de lasagnes sèches", "100|g de parmesan râpé", "20|cl de lait (versé dans le plat)"]]
+  ],
+  etapes: [
+    ["Le ragù", [
+      ["Préparer", "Préchauffe le four à 180 °C en chaleur tournante. Hache finement l'oignon, les carottes et le céleri. Coupe la pancetta en petits morceaux avec des ciseaux."],
+      ["Saisir les viandes (15 min)", "Dans une grande cocotte, fais revenir la pancetta à sec 4 min, elle rend sa graisse. Ajoute le bœuf et la chair à saucisse en plusieurs fois pour bien les colorer, puis réserve."],
+      ["Faire fondre les légumes (8 min)", "Dans la graisse de la cocotte (retires-en une partie s'il y en a beaucoup), fais revenir doucement oignon, carottes et céleri jusqu'à ce qu'ils soient fondants. Pas de sel.", 480],
+      ["Déglacer (6 min)", "Remets les viandes, ajoute le concentré de tomate et mélange 2 min. Verse le vin et laisse-le réduire presque à sec."],
+      ["Mijoter (30 min)", "Ajoute la sauce tomate, 20 cl de lait, le laurier, la croûte de parmesan et le chocolat. Poivre. Mijote sans couvercle, à feu moyen-doux, en remuant régulièrement.", 1800],
+      ["Finaliser", "Retire le laurier et la croûte. Goûte et sale seulement si nécessaire. Si le ragù est trop liquide, laisse-le 5 à 10 min de plus à feu vif en remuant."]]],
+    ["La béchamel (pendant le mijotage)", [
+      ["Béchamel (10 min)", "Fais fondre le beurre, ajoute la farine et mélange 1 min. Verse les 70 cl de lait petit à petit en fouettant, jusqu'à épaississement. Ajoute la muscade, le poivre et 30 g de parmesan."]]],
+    ["Montage et cuisson", [
+      ["Monter", "Dans un grand plat à gratin, étale une fine couche de ragù, puis une couche de lasagnes, du ragù, de la béchamel et un peu de parmesan. Répète jusqu'à épuisement, en finissant par des pâtes entièrement recouvertes de béchamel et le reste du parmesan."],
+      ["Enfourner (35 min)", "Verse délicatement 20 cl de lait directement dans le plat, sur le côté. Cuis à 180 °C en chaleur tournante.", 2100],
+      ["Laisser reposer (15 min)", "Laisse reposer avant de couper et servir.", 900]]]
+  ],
+  astuces: ["Ne sale qu'à la fin : la sauce du commerce, la pancetta et le parmesan sont déjà salés.", "Un mijotage de 30 min donne un ragù moins rond qu'avec 3 h. Avec 1 h 15, la différence se sent nettement.", "Le lait versé dans le plat à la fin garde les pâtes moelleuses."],
+  avec: []
+},
+{
+  id: "accras", titre: "Accras de morue",
+  sous: "Beignets antillais, thym, ciboulette et piment",
+  cat: "Apéro", cuisine: "Antilles", tags: ["poisson", "morue", "friture", "friteuse"],
+  img: "img/accras.jpg", pdf: "fiches/accras.pdf",
+  portions: { n: 4, u: "parts", note: "environ 26 accras" }, total: 45,
+  temps: [["24 h si salée", "Dessalage"], ["20 min", "Préparation"], ["3 à 4 min", "Friture"], ["4 à 5", "Fournées"]],
+  nutri: [400, 18, 14, 48, 2], nutriNote: "Par part (environ 50 g d'huile absorbée au total), à titre indicatif.",
+  avant: "Le dessalage. Morue déjà dessalée (ou vendue prête à cuire) : rien à faire. Morue salée : compte environ 200 à 250 g de morue salée, à faire dessaler 24 h au frais dans de l'eau froide, en changeant l'eau 3 à 4 fois. Goûte un petit morceau avant de l'utiliser.",
+  ingr: [
+    ["Pour la pâte", ["250|g de farine de blé, tamisée", "10-20|cl d'eau (1/2 à 1 verre), à ajuster", "250|g de morue dessalée (ou salée, à dessaler)", "3|brins de ciboulette (ou cives)", "2|gousses d'ail", "1|c. à café de thym", "1|pointe de piment", "Poivre, sel (très peu, voir conseils)"]],
+    ["Pour la friture", ["Huile de friture (friteuse)", "Papier absorbant blanc"]]
+  ],
+  etapes: [
+    ["La pâte", [
+      ["Préparer la pâte", "Mets la farine tamisée en puits dans un saladier. Ajoute l'eau petit à petit et mélange pour obtenir une pâte pas trop fluide."],
+      ["Préparer la morue", "Retire la peau et les arêtes, puis émiette la chair."],
+      ["Assembler", "Ajoute la morue dans la pâte avec le thym, l'ail écrasé, la ciboulette ciselée et le piment. Mélange jusqu'à obtenir une pâte relativement lisse. Poivre, et goûte avant de saler."]]],
+    ["La friture", [
+      ["Chauffer l'huile (10 min)", "Préchauffe la friteuse à 180 °C.", 600],
+      ["Former les boules", "Avec une première cuillère à soupe, prélève une cuillerée de pâte. Avec la seconde, arrondis-la en boule et fais-la tomber directement dans l'huile chaude, au ras de la surface pour éviter les projections. Trempe les cuillères dans l'huile de temps en temps pour que la pâte ne colle pas."],
+      ["Frire (3 à 4 min par fournée)", "Cuis par 5 ou 6 à la fois, sans surcharger la friteuse. Retourne-les à mi-cuisson : ils sont prêts quand ils sont dorés des deux côtés.", 210],
+      ["Égoutter et servir", "Retire-les de la friture et égoutte-les sur du papier absorbant blanc. Sers chaud."]]]
+  ],
+  astuces: ["Même une morue dessalée garde du sel : goûte la pâte avant d'en rajouter.", "La recette d'origine n'a ni levure ni œuf : les accras sont denses. Pour plus de gonflant, 1/2 sachet de levure chimique dans la farine (ajout, pas dans l'original).", "Quantité de morue (250 g) et température (180 °C) non précisées dans la recette d'origine : j'ai retenu des valeurs courantes.", "Même base de pâte pour d'autres accras : aubergine, carottes, restes de poisson ou de viande."],
+  avec: []
+}
+];
