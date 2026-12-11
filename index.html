@@ -282,7 +282,7 @@ function refresh() {
   if ($("#cS").classList.contains("on")) sheet();
   if ($("#cook").style.display === "flex") showStep();
 }
-function dur(s) { return s >= 3600 ? Math.floor(s / 3600) + " h " + (s % 3600 ? Math.round(s % 3600 / 60) + " min" : "") : s >= 60 ? Math.round(s / 60) + " min" + (s % 60 ? " " + s % 60 + " s" : "") : s + " s"; }
+function dur(s) { const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), r = s % 60; return [h ? h + " h" : "", m ? m + " min" : "", r ? r + " s" : ""].filter(Boolean).join(" "); }
 $("#fiche").addEventListener("click", e => {
   const t = e.target.closest(".tbtn"); if (t) { e.stopPropagation(); return startT(+t.dataset.t, t.dataset.l); }
   const li = e.target.closest(".ing li"); if (li) { const i = +li.dataset.i; done.i.has(i) ? done.i.delete(i) : done.i.add(i); li.classList.toggle("ok"); return; }
