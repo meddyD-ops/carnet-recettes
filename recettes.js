@@ -5,6 +5,43 @@
    img: null affiche un cadre "photo à venir". */
 window.RECETTES = [
 {
+  id: "poulet-general-tao", titre: "Poulet du général Tao",
+  sous: "Poulet croustillant en double friture, laqué gingembre, ail et piment",
+  cat: "Plats", cuisine: "Chine", tags: ["poulet", "viande", "friture", "friteuse", "épicé", "riz", "wok"],
+  img: "img/poulet-general-tao.jpg", pdf: "fiches/poulet-general-tao.pdf",
+  portions: { n: 4, u: "parts" }, total: 60,
+  temps: [["30 min", "Préparation"], ["2 x 1 min", "Friture"], ["selon paquet", "Riz"]],
+  nutri: [1550, 70, 75, 150, 4], nutriNote: "Par part, riz compris. Estimation indicative : env. 100 ml d'huile de sésame et 120 g d'huile de friture absorbée au total. C'est le poste le plus incertain.",
+  ingr: [
+    ["Poulet et panure", ["1|kg de hauts de cuisse de poulet désossés", "5|œufs", "1|c. à soupe de poudre d'ail", "1|c. à soupe de poudre d'oignon", "300|g de farine", "300|g de maïzena", "Huile de friture"]],
+    ["Sauce 1 : aromates", ["5|cm de gingembre", "2|piments oiseau", "5|gousses d'ail", "Huile de sésame à hauteur (prévoir 200 ml)"]],
+    ["Sauce 2 : laque", ["3|c. à soupe de sucre de canne", "6|c. à soupe de sauce soja (90 ml)", "6|c. à soupe de vinaigre de riz (90 ml)"]],
+    ["Sauce 3 : liaison", ["250|ml de bouillon de poulet", "2|grosses c. à soupe de maïzena"]],
+    ["Finition et accompagnement", ["1|grosse botte d'oignons verts", "Graines de sésame grillées", "500|g de riz"]]
+  ],
+  etapes: [
+    ["Mise en place des sauces", [
+      ["Sauce 1", "Coupe le gingembre en petits dés, l'ail et les piments grossièrement. Mets-les dans le bol du mixeur, couvre d'huile de sésame à hauteur et mixe."],
+      ["Sauce 2", "Mixe le sucre de canne, la sauce soja et le vinaigre de riz."],
+      ["Sauce 3", "Mixe le bouillon de poulet avec la maïzena. Remélange juste avant de l'utiliser : la maïzena retombe au fond."],
+      ["Oignons verts", "Coupe-les en biseaux. Garde-en une poignée pour le dressage."]]],
+    ["Panure", [
+      ["Sauce panure", "Mixe les œufs avec la poudre d'ail et la poudre d'oignon. Panure sèche : mélange bien la farine et la maïzena, moitié-moitié."],
+      ["Paner", "Coupe le poulet en morceaux et mets-le dans la sauce panure, tourne et retourne. Passe-le ensuite dans la farine, tourne et retourne. Tapote un peu à la maryse pour que ça colle bien. Réserve."]]],
+    ["Cuisson", [
+      ["Friture 1", "Fais frire le poulet 1 min à 200 °C, par petites quantités. Laisse reposer sur du papier absorbant.", 60],
+      ["Riz", "Lance la cuisson du riz."],
+      ["Wok", "Verse la sauce 1 et fais-la colorer. Mouille avec la sauce 2 et laisse mijoter."],
+      ["Friture 2", "Replonge le poulet 1 min à 200 °C, puis laisse reposer sur du papier absorbant.", 60],
+      ["Liaison", "Ajoute la sauce 3 dans le wok et monte le feu jusqu'à une légère ébullition : la sauce doit être bien épaisse. Éteins le feu."],
+      ["Enrobage", "Ajoute le poulet, tourne et retourne. Puis les oignons verts (garde le reste pour la fin), tourne et retourne. Puis les graines de sésame, tourne et retourne."]]],
+    ["Dressage", [
+      ["Dresser", "Dresse avec le riz et parsème du reste d'oignons verts et de graines de sésame."]]]
+  ],
+  astuces: ["Double friture : la première cuit, la seconde rend la panure croustillante juste avant l'enrobage.", "Cuisson à cœur : 2 x 1 min suffit pour des petits morceaux. Coupe un premier morceau pour vérifier qu'il n'est plus rosé au centre.", "Petites quantités : trop de poulet d'un coup fait chuter la température de l'huile et la panure boit le gras.", "Hors du feu : enrobe le poulet feu éteint et sers tout de suite, sinon la panure ramollit dans la sauce.", "Plus sucré, façon restaurant : passe à 4 ou 5 c. à soupe de sucre et 4 à 5 de vinaigre. Goûte la sauce 2 avant de l'ajouter."],
+  avec: []
+},
+{
   id: "tacos-camaron", titre: "Tacos de camarón",
   sous: "Crevettes marinées et flambées, chou rouge, sauce crémeuse et guacamole",
   cat: "Plats", cuisine: "Mexique", tags: ["crevettes", "flambé", "tacos"],
