@@ -118,6 +118,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .stp li{position:relative;padding:4px 0 22px 56px;counter-increment:s;cursor:pointer}
 .stp li::before{content:counter(s);position:absolute;left:0;top:0;width:40px;height:40px;border-radius:14px;background:var(--sf2);display:grid;place-items:center;font:700 16px Unbounded,sans-serif}
 .stp li.ok{opacity:.45}
+.qv{font-weight:700;color:var(--limeink)}
+#cook .qv{color:var(--lime)}
 .stp li.ok::before{content:"✓";background:var(--lime);color:var(--onl)}
 .stp h3{font:700 16px Manrope,sans-serif;margin:0 0 4px}
 .stp p{margin:0;font-size:16px}
@@ -185,6 +187,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 </section>
 <div class="timer" id="tmr"><span id="tmrL"></span><b id="tmrV"></b><button id="tmrX" aria-label="Arrêter le minuteur"><i class="ti ti-x"></i></button></div>
 
+<script src="qte.js"></script>
 <script src="recettes.js"></script>
 <script>
 {
@@ -226,27 +229,18 @@ $("#chips").addEventListener("click", e => {
 $("#q").addEventListener("input", e => { q = e.target.value; list(); });
 $("#qx").addEventListener("click", () => { q = ""; $("#q").value = ""; list(); $("#q").focus(); });
 
-/* quantités : poids et volumes arrondis proprement, le reste au quart */
-const FR = [[.25, "1/4"], [.5, "1/2"], [.75, "3/4"]];
-function nb(x, mass) {
-  if (mass) { const st = x >= 200 ? 10 : x >= 50 ? 5 : 1; return String(Math.max(st, Math.round(x / st) * st)); }
-  if (x >= 5) return String(Math.round(x));
-  const qq = x >= 3 ? Math.round(x * 2) / 2 : Math.max(.25, Math.round(x * 4) / 4);
-  const w = Math.floor(qq), f = qq - w;
-  const fr = FR.find(v => v[0] === f);
-  return fr ? (w ? w + " " + fr[1] : fr[1]) : String(w);
-}
-function ing(s, k) {
-  const i = s.indexOf("|"); if (i < 0) return s;
-  const raw = s.slice(0, i), rest = s.slice(i + 1);
-  const mass = /^(g|kg|ml|cl|l)\b/.test(rest) && k !== 1;
-  const qty = raw.split("-").map(Number).map(v => k === 1 ? nb(v, false) : nb(v * k, mass)).join(" à ");
-  return `<b>${qty}</b> ${rest}`;
-}
+/* quantités : tout le calcul est dans qte.js, les mêmes règles partout */
+const Q = window.QTE;
+const wrapI = (n, w) => `<b>${w ? n + "&nbsp;" + w : n}</b>`;
+const wrapS = (n, w) => `<span class="qv">${w ? n + "&nbsp;" + w : n}</span>`;
+let TX = [];
+const bx = (raw, cls) => { TX.push(raw); return `data-x="${TX.length - 1}"${cls ? ` data-w="${cls}"` : ""}`; };
+const fac = () => serv / cur.portions.n;
+const uLabel = () => serv < 2 ? cur.portions.u.replace(/s$/, "") : cur.portions.u;
 
 let cur = null, serv = 0, done = {};
 function fiche(r) {
-  serv = r.portions.n; done = { i: new Set(), s: new Set() };
+  serv = r.portions.n; done = { i: new Set() }; TX = [];
   const [v, u] = fmtT(r.total);
   const nl = ["kcal", "protéines", "lipides", "glucides", "fibres"];
   const avec = (r.avec || []).filter(id => by[id]);
@@ -255,37 +249,38 @@ function fiche(r) {
   <div class="wrap">
     <div class="head"><div class="meta"><span class="pill l">${r.cuisine}</span><span class="pill">${r.cat}</span>${r.tags.slice(0, 3).map(t => `<span class="pill">${t}</span>`).join("")}</div>
       <h1>${r.titre}</h1><p class="sous">${r.sous}</p>
-      <div class="times"><div class="tm tot"><b>${v}${u ? " " + u : ""}</b><span>Total</span></div>${r.temps.map(t => `<div class="tm"><b>${t[0]}</b><span>${t[1]}</span></div>`).join("")}</div>
+      <div class="times"><div class="tm tot"><b>${v}${u ? " " + u : ""}</b><span>Total</span></div>${r.temps.map(t => `<div class="tm"><b ${bx(t[0])}></b><span>${t[1]}</span></div>`).join("")}</div>
     </div>
     <div class="cols">
-      <aside class="sec"><h2>Ingrédients <span class="serv"><button id="sm" aria-label="Moins"><i class="ti ti-minus"></i></button><span id="sv"></span><button id="sp" aria-label="Plus"><i class="ti ti-plus"></i></button></span></h2>
-        ${r.portions.note ? `<p class="note" id="snote">${r.portions.note}</p>` : ""}<div id="ingr"></div>
+      <aside class="sec"><h2>Ingrédients <span class="serv"><button id="sm" aria-label="Moins de parts"><i class="ti ti-minus"></i></button><span id="sv"></span><button id="sp" aria-label="Plus de parts"><i class="ti ti-plus"></i></button></span></h2>
+        ${r.portions.note ? `<p class="note" ${bx(r.portions.note, "s")}></p>` : ""}
+        <div id="ingr"></div>
         <div class="nut">${r.nutri.map((x, i) => `<div><b>${String(x).replace(".", ",")}${i ? " g" : ""}</b><span>${nl[i]}</span></div>`).join("")}</div><p class="nn">${r.nutriNote}</p>
       </aside>
       <section class="sec"><h2>Préparation</h2>
-        ${r.avant ? `<div class="avant"><b>Avant de commencer.</b> ${r.avant}</div>` : ""}
-        ${r.etapes.map(g => `${g[0] ? `<div class="grp">${g[0]}</div>` : ""}<ol class="stp" style="counter-reset:none">${g[1].map(s => `<li data-s="${s[0]}"><h3>${s[0]}</h3><p>${s[1]}</p>${s[2] ? `<button class="tbtn" data-t="${s[2]}" data-l="${s[0]}"><i class="ti ti-alarm"></i>Minuteur ${dur(s[2])}</button>` : ""}</li>`).join("")}</ol>`).join("")}
-        ${r.astuces.length ? `<div class="tips"><h2>Bon à savoir</h2><ul>${r.astuces.map(a => `<li>${a}</li>`).join("")}</ul></div>` : ""}
+        ${r.avant ? `<div class="avant"><b>Avant de commencer.</b> <span ${bx(r.avant, "s")}></span></div>` : ""}
+        ${r.etapes.map(g => `${g[0] ? `<div class="grp">${g[0]}</div>` : ""}<ol class="stp">${g[1].map(s => `<li><h3>${s[0]}</h3><p ${bx(s[1], "s")}></p>${s[2] ? `<button class="tbtn" data-t="${s[2]}" data-l="${s[0]}"><i class="ti ti-alarm"></i>Minuteur ${dur(s[2])}</button>` : ""}</li>`).join("")}</ol>`).join("")}
+        ${r.astuces.length ? `<div class="tips"><h2>Bon à savoir</h2><ul>${r.astuces.map(a => `<li ${bx(a, "s")}></li>`).join("")}</ul></div>` : ""}
         ${r.source ? `<p class="src">${r.source}</p>` : ""}
         ${avec.length ? `<h2 style="margin-top:30px">Va avec</h2><div class="avec">${avec.map(id => `<a class="mini" href="#${id}"><div class="im">${by[id].img ? `<img src="${by[id].img}" alt="" loading="lazy">` : ph(" ")}</div><b>${by[id].titre}</b></a>`).join("")}</div>` : ""}
       </section>
     </div>
   </div>`;
-  let n = 0; $("#fiche").querySelectorAll(".stp li").forEach(li => li.dataset.n = n++);
-  $("#fiche").querySelectorAll(".stp").forEach(ol => ol.style.counterReset = "s " + ol.querySelector("li").dataset.n);
+  let n = 0; $("#fiche").querySelectorAll(".stp").forEach(ol => { ol.style.counterReset = "s " + n; n += ol.children.length; });
   $("#back").onclick = () => { history.length > 1 && prevHome ? history.back() : (location.hash = ""); };
-  $("#sm").onclick = () => { if (serv > 1) { serv--; ingr(); } };
-  $("#sp").onclick = () => { serv++; ingr(); };
-  ingr();
+  $("#sm").onclick = () => { if (serv > 1) { serv--; refresh(); } };
+  $("#sp").onclick = () => { if (serv < r.portions.n * 6) { serv++; refresh(); } };
+  refresh();
   $("#pdfBtn").style.display = r.pdf ? "flex" : "none";
 }
-function ingr() {
-  const r = cur, k = serv / r.portions.n;
-  $("#sv").textContent = serv + " " + r.portions.u;
-  const sn = $("#snote"); if (sn) sn.style.display = k === 1 ? "" : "none";
+function refresh() {
+  const r = cur, k = fac();
+  $("#sv").textContent = serv + " " + uLabel();
   let n = 0;
-  $("#ingr").innerHTML = r.ingr.map(g => `${g[0] ? `<div class="grp">${g[0]}</div>` : ""}<ul class="ing">${g[1].map(s => { const id = n++; return `<li data-i="${id}" class="${done.i.has(id) ? "ok" : ""}">${ing(s, k)}</li>`; }).join("")}</ul>`).join("");
+  $("#ingr").innerHTML = r.ingr.map(g => `${g[0] ? `<div class="grp">${g[0]}</div>` : ""}<ul class="ing">${g[1].map(s => { const id = n++; return `<li data-i="${id}" class="${done.i.has(id) ? "ok" : ""}"><span>${Q.render(s, k, wrapI)}</span></li>`; }).join("")}</ul>`).join("");
+  $("#fiche").querySelectorAll("[data-x]").forEach(el => { el.innerHTML = Q.render(TX[+el.dataset.x], k, wrapS); });
   if ($("#cS").classList.contains("on")) sheet();
+  if ($("#cook").style.display === "flex") showStep();
 }
 function dur(s) { return s >= 3600 ? Math.floor(s / 3600) + " h " + (s % 3600 ? Math.round(s % 3600 / 60) + " min" : "") : s >= 60 ? Math.round(s / 60) + " min" + (s % 60 ? " " + s % 60 + " s" : "") : s + " s"; }
 $("#fiche").addEventListener("click", e => {
@@ -331,13 +326,13 @@ async function openCook() {
 function closeCook() { $("#cook").style.display = "none"; $("#cS").classList.remove("on"); document.body.style.overflow = ""; try { wl && wl.release(); } catch (e) {} wl = null; }
 function showStep() {
   const { g, s } = steps[ci];
-  $("#cB").innerHTML = `${g ? `<div class="g">${g}</div>` : ""}<div class="n">${String(ci + 1).padStart(2, "0")}<span style="font-size:.35em"> / ${steps.length}</span></div><h2>${s[0]}</h2><p>${s[1]}</p>${s[2] ? `<button class="tbtn" data-t="${s[2]}" data-l="${s[0]}"><i class="ti ti-alarm"></i>Lancer ${dur(s[2])}</button>` : ""}`;
+  $("#cB").innerHTML = `${g ? `<div class="g">${g}</div>` : ""}<div class="n">${String(ci + 1).padStart(2, "0")}<span style="font-size:.35em"> / ${steps.length}</span></div><h2>${s[0]}</h2><p>${Q.render(s[1], fac(), wrapS)}</p>${s[2] ? `<button class="tbtn" data-t="${s[2]}" data-l="${s[0]}"><i class="ti ti-alarm"></i>Lancer ${dur(s[2])}</button>` : ""}`;
   $("#cP").style.width = ((ci + 1) / steps.length * 100) + "%";
   $("#cPv").style.visibility = ci ? "visible" : "hidden";
   $("#cNx").innerHTML = ci < steps.length - 1 ? `Suivant <i class="ti ti-arrow-right"></i>` : `<i class="ti ti-check"></i> Terminé, bon appétit`;
   $("#cB").scrollTop = 0;
 }
-function sheet() { $("#cS").innerHTML = `<h3>Ingrédients · ${serv} ${cur.portions.u}<button class="ib" id="cSx" aria-label="Fermer"><i class="ti ti-chevron-down"></i></button></h3>` + $("#ingr").innerHTML; }
+function sheet() { $("#cS").innerHTML = `<h3>Ingrédients · ${serv} ${uLabel()}<button class="ib" id="cSx" aria-label="Fermer"><i class="ti ti-chevron-down"></i></button></h3>` + $("#ingr").innerHTML; }
 $("#goBtn").onclick = openCook;
 $("#cX").onclick = closeCook;
 $("#cNx").onclick = () => { if (ci < steps.length - 1) { ci++; showStep(); } else closeCook(); };
@@ -346,7 +341,7 @@ $("#cB").addEventListener("click", e => { const t = e.target.closest(".tbtn"); i
 $("#cI").onclick = () => { const s = $("#cS"); if (s.classList.contains("on")) s.classList.remove("on"); else { sheet(); s.classList.add("on"); } };
 $("#cS").addEventListener("click", e => {
   if (e.target.closest("#cSx")) return $("#cS").classList.remove("on");
-  const li = e.target.closest(".ing li"); if (li) { const i = +li.dataset.i; done.i.has(i) ? done.i.delete(i) : done.i.add(i); li.classList.toggle("ok"); ingr(); }
+  const li = e.target.closest(".ing li"); if (li) { const i = +li.dataset.i; done.i.has(i) ? done.i.delete(i) : done.i.add(i); li.classList.toggle("ok"); refresh(); }
 });
 let tx = null;
 $("#cB").addEventListener("touchstart", e => { tx = e.touches[0].clientX; }, { passive: true });

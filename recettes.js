@@ -1,44 +1,41 @@
 /* Recettes du carnet.
-   Pour ajouter une recette : copier un bloc, changer l'id (unique, sans accent ni espace).
-   Ingrédients : "quantité|suite du texte" pour qu'ils se recalculent avec les portions
-   (quantité "10-20" pour une fourchette), ou texte simple sans "|" pour ne pas recalculer.
+   Pour ajouter une recette : copier un bloc et changer l'id (unique, sans accent ni espace).
+   Quantités qui suivent le nombre de parts : entre accolades, partout où elles apparaissent
+   (ingrédients, étapes, astuces, notes). Syntaxe détaillée en tête de qte.js :
+     {600 g}   {1-2 c. à soupe}   {2 gousse|gousses}   {#5 œuf|œufs}
+   Un nombre hors accolades (temps, température, taille) ne change jamais.
    img: null affiche un cadre "photo à venir". */
 window.RECETTES = [
 {
   id: "poulet-general-tao", titre: "Poulet du général Tao",
-  sous: "Poulet croustillant en double friture, laqué gingembre, ail et piment",
+  sous: "Hauts de cuisse croustillants, sauce gingembre, ail et piment",
   cat: "Plats", cuisine: "Chine", tags: ["poulet", "viande", "friture", "friteuse", "épicé", "riz", "wok"],
   img: "img/IMG_2278.webp", pdf: "fiches/poulet_du_general_tao.pdf",
-  portions: { n: 4, u: "parts" }, total: 60,
-  temps: [["30 min", "Préparation"], ["2 x 1 min", "Friture"], ["selon paquet", "Riz"]],
-  nutri: [1550, 70, 75, 150, 4], nutriNote: "Par part, riz compris. Estimation indicative : env. 100 ml d'huile de sésame et 120 g d'huile de friture absorbée au total. C'est le poste le plus incertain.",
+  portions: { n: 4, u: "parts" }, total: 40,
+  temps: [["20 min", "Préparation"], ["3-4 + 1-2 min", "Friture"], ["15 min + repos", "Riz"]],
+  nutri: [860, 41, 29, 105, 2], nutriNote: "Par part, riz compris. Estimation indicative, en comptant env. 60 g d'huile de friture absorbée au total. Sans le riz : env. 540 kcal.",
   ingr: [
-    ["Poulet et panure", ["1|kg de hauts de cuisse de poulet désossés", "5|œufs", "1|c. à soupe de poudre d'ail", "1|c. à soupe de poudre d'oignon", "300|g de farine", "300|g de maïzena", "Huile de friture"]],
-    ["Sauce 1 : aromates", ["5|cm de gingembre", "2|piments oiseau", "5|gousses d'ail", "Huile de sésame à hauteur (prévoir 200 ml)"]],
-    ["Sauce 2 : laque", ["3|c. à soupe de sucre de canne", "6|c. à soupe de sauce soja (90 ml)", "6|c. à soupe de vinaigre de riz (90 ml)"]],
-    ["Sauce 3 : liaison", ["250|ml de bouillon de poulet", "2|grosses c. à soupe de maïzena"]],
-    ["Finition et accompagnement", ["1|grosse botte d'oignons verts", "Graines de sésame grillées", "500|g de riz"]]
+    ["Poulet croustillant", ["{600 g} de hauts de cuisse de poulet désossés, sans peau", "{60 g} de farine + {60 g} de maïzena", "{5 g} de sel fin ({1 c. à café})", "{1 c. à café} de poudre d'ail", "{1 c. à café} de poudre d'oignon", "{#1 gros œuf|gros œufs} battu{|s} (facultatif)", "Huile neutre pour friture"]],
+    ["Sauce", ["{15 g} de gingembre frais (env. {2.5 cm})", "{2 gousse|gousses} d'ail", "{2 petit piment oiseau|petits piments oiseau}", "{15 ml} d'huile de sésame grillé ({1 c. à soupe})", "{90 ml} de sauce soja ({6 c. à soupe})", "{45 ml} de vinaigre de riz ({3 c. à soupe})", "{45 g} de sucre (env. {3 c. à soupe})", "{75 ml} d'eau (ou de bouillon de poulet)", "Liaison : {1 c. à soupe} de maïzena ({15 ml}) + {30 ml} d'eau froide"]],
+    ["Riz et finition", ["{360 g} de riz jasmin, {720 ml} d'eau, {2 g} de sel", "{3 oignon vert|oignons verts}", "{15-20 g} de graines de sésame grillées"]]
   ],
   etapes: [
-    ["Mise en place des sauces", [
-      ["Sauce 1", "Coupe le gingembre en petits dés, l'ail et les piments grossièrement. Mets-les dans le bol du mixeur, couvre d'huile de sésame à hauteur et mixe."],
-      ["Sauce 2", "Mixe le sucre de canne, la sauce soja et le vinaigre de riz."],
-      ["Sauce 3", "Mixe le bouillon de poulet avec la maïzena. Remélange juste avant de l'utiliser : la maïzena retombe au fond."],
-      ["Oignons verts", "Coupe-les en biseaux. Garde-en une poignée pour le dressage."]]],
-    ["Panure", [
-      ["Sauce panure", "Mixe les œufs avec la poudre d'ail et la poudre d'oignon. Panure sèche : mélange bien la farine et la maïzena, moitié-moitié."],
-      ["Paner", "Coupe le poulet en morceaux et mets-le dans la sauce panure, tourne et retourne. Passe-le ensuite dans la farine, tourne et retourne. Tapote un peu à la maryse pour que ça colle bien. Réserve."]]],
-    ["Cuisson", [
-      ["Friture 1", "Fais frire le poulet 1 min à 200 °C, par petites quantités. Laisse reposer sur du papier absorbant.", 60],
-      ["Riz", "Lance la cuisson du riz."],
-      ["Wok", "Verse la sauce 1 et fais-la colorer. Mouille avec la sauce 2 et laisse mijoter."],
-      ["Friture 2", "Replonge le poulet 1 min à 200 °C, puis laisse reposer sur du papier absorbant.", 60],
-      ["Liaison", "Ajoute la sauce 3 dans le wok et monte le feu jusqu'à une légère ébullition : la sauce doit être bien épaisse. Éteins le feu."],
-      ["Enrobage", "Ajoute le poulet, tourne et retourne. Puis les oignons verts (garde le reste pour la fin), tourne et retourne. Puis les graines de sésame, tourne et retourne."]]],
-    ["Dressage", [
-      ["Dresser", "Dresse avec le riz et parsème du reste d'oignons verts et de graines de sésame."]]]
+    ["Mise en place", [
+      ["Riz", "Rince le riz, puis mets-le avec l'eau et le sel. Porte à ébullition, couvre et laisse cuire 12 à 15 min à feu doux. Laisse reposer 5 à 10 min hors du feu avant d'égrainer.", 900],
+      ["Aromates", "Hache finement le gingembre et l'ail, émince les piments. Coupe les oignons verts en biseaux et garde-en une poignée pour le dressage."],
+      ["Sauce", "Dans un bol, mélange la sauce soja, le vinaigre de riz, le sucre et l'eau. Dans un autre, délaye la maïzena dans l'eau froide (liaison)."]]],
+    ["Poulet croustillant", [
+      ["Paner", "Coupe le poulet en morceaux réguliers. Mélange farine, maïzena, sel, poudre d'ail et poudre d'oignon. Passe le poulet dans l'œuf battu si tu en mets, puis dans la panure. Secoue l'excédent."],
+      ["Friture 1", "Fais frire à 180-190 °C pendant 3 à 4 min, par petites quantités, jusqu'à ce que le poulet soit cuit et légèrement doré. Égoutte.", 210],
+      ["Friture 2", "Monte l'huile à 200 °C et replonge le poulet 1 à 2 min, jusqu'à ce qu'il soit bien doré et très croustillant. Égoutte.", 90]]],
+    ["Sauce et enrobage", [
+      ["Wok", "Chauffe le wok à feu moyen-vif avec l'huile de sésame. Fais revenir gingembre, ail et piments 30 à 40 s."],
+      ["Sauce", "Verse le mélange soja/vinaigre/sucre/eau et porte à frémissement. Remélange la liaison, ajoute-la en remuant et laisse épaissir 1 à 2 min, jusqu'à une consistance sirupeuse."],
+      ["Enrobage", "Ajoute le poulet frit et enrobe-le bien. Incorpore la plupart des oignons verts et des graines de sésame."],
+      ["Dressage", "Sers tout de suite sur le riz, avec le reste d'oignons verts et de sésame."]]]
   ],
-  astuces: ["Double friture : la première cuit, la seconde rend la panure croustillante juste avant l'enrobage.", "Cuisson à cœur : 2 x 1 min suffit pour des petits morceaux. Coupe un premier morceau pour vérifier qu'il n'est plus rosé au centre.", "Petites quantités : trop de poulet d'un coup fait chuter la température de l'huile et la panure boit le gras.", "Hors du feu : enrobe le poulet feu éteint et sers tout de suite, sinon la panure ramollit dans la sauce.", "Plus sucré, façon restaurant : passe à 4 ou 5 c. à soupe de sucre et 4 à 5 de vinaigre. Goûte la sauce 2 avant de l'ajouter."],
+  astuces: ["Double friture : la première cuit le poulet, la seconde le rend croustillant. Tu peux faire la première quelques heures avant (au frigo) et la seconde au moment de servir.", "Petites quantités : trop de poulet d'un coup fait chuter la température de l'huile et la panure boit le gras.", "Sauce trop épaisse : détends-la avec un petit trait d'eau.", "Au dernier moment : enrobe juste avant de servir, sinon la panure ramollit.", "Piquant : 2 piments pour 4 parts, c'est modérément relevé. Un seul pour une version douce."],
+  source: "D'après Chef Dumas.",
   avec: []
 },
 {
@@ -46,13 +43,13 @@ window.RECETTES = [
   sous: "Crevettes marinées et flambées, chou rouge, sauce crémeuse et guacamole",
   cat: "Plats", cuisine: "Mexique", tags: ["crevettes", "flambé", "tacos"],
   img: "img/tacos-camaron.jpg", pdf: "fiches/tacos-camaron.pdf",
-  portions: { n: 4, u: "parts", note: "environ 12 tacos" }, total: 35,
+  portions: { n: 4, u: "parts", note: "environ {#12 taco|tacos}" }, total: 35,
   temps: [["5 à 20 min", "Marinade"], ["15 min", "Préparation"], ["2 à 4 min", "Cuisson"]],
   nutri: [530, 31, 27, 38, 8], nutriNote: "Par part, sauce crémeuse et guacamole inclus, à titre indicatif.",
   ingr: [
-    ["Crevettes et marinade", ["500|g de grosses crevettes décortiquées (crues ou déjà cuites)", "2|citrons verts (jus)", "2|gousses d'ail, hachées", "1|c. à café de paprika fumé", "0.5|c. à café de cumin moulu", "2|c. à soupe d'huile d'olive", "0.5|c. à café de sel", "3|c. à soupe de tequila ou de mezcal (flambage)"]],
-    ["Sauce crémeuse", ["4|c. à soupe de crème fraîche épaisse", "1|citron vert (jus)", "2|c. à soupe de mayonnaise"]],
-    ["Garnitures et dressage", ["12|tortillas de maïs (voir fiche dédiée, ou du commerce)", "2|tasses de chou rouge finement émincé (à défaut, oignon rouge finement ciselé)", "0.25|tasse de coriandre fraîche, ciselée", "1|portion de guacamole maison (voir fiche dédiée)"]]
+    ["Crevettes et marinade", ["{500 g} de grosses crevettes décortiquées (crues ou déjà cuites)", "{2 citron vert|citrons verts} (jus)", "{2 gousse|gousses} d'ail, hachée{|s}", "{1 c. à café} de paprika fumé", "{0.5 c. à café} de cumin moulu", "{2 c. à soupe} d'huile d'olive", "{0.5 c. à café} de sel", "{3 c. à soupe} de tequila ou de mezcal (flambage)"]],
+    ["Sauce crémeuse", ["{4 c. à soupe} de crème fraîche épaisse", "{1 citron vert|citrons verts} (jus)", "{2 c. à soupe} de mayonnaise"]],
+    ["Garnitures et dressage", ["{#12 tortilla|tortillas} de maïs (voir fiche dédiée, ou du commerce)", "{2 tasse|tasses} de chou rouge finement émincé (à défaut, oignon rouge finement ciselé)", "{0.25 tasse|tasses} de coriandre fraîche, ciselée", "{1 portion|portions} de guacamole maison (voir fiche dédiée)"]]
   ],
   etapes: [
     ["La marinade", [
@@ -74,13 +71,13 @@ window.RECETTES = [
   sous: "Bavette marinée grillée, sauce crémeuse et guacamole",
   cat: "Plats", cuisine: "Mexique", tags: ["bœuf", "viande", "tacos", "marinade"],
   img: "img/tacos-arrachera.jpg", pdf: "fiches/tacos-arrachera.pdf",
-  portions: { n: 4, u: "parts", note: "environ 12 tacos" }, total: 120,
+  portions: { n: 4, u: "parts", note: "environ {#12 taco|tacos}" }, total: 120,
   temps: [["1h30 à 4h", "Marinade"], ["15 min", "Préparation"], ["5 min", "Cuisson"], ["5 min", "Repos viande"]],
   nutri: [780, 42, 50, 40, 7], nutriNote: "Par part, sauce crémeuse et guacamole inclus, à titre indicatif.",
   ingr: [
-    ["Viande et marinade", ["600|g de bavette d'aloyau", "3|gousses d'ail", "1|orange (jus)", "1|citron vert (jus)", "1|c. à café de cumin moulu", "1|c. à café d'origan", "3|c. à soupe d'huile d'olive", "1|c. à café de sel, poivre"]],
-    ["Sauce crémeuse", ["4|c. à soupe de crème fraîche épaisse", "1|citron vert (jus)", "2|c. à soupe de mayonnaise"]],
-    ["Garnitures et dressage", ["12|tortillas de maïs (voir fiche dédiée, ou du commerce)", "1|oignon blanc, ciselé", "0.5|bouquet de coriandre fraîche", "2|citrons verts, en quartiers", "4|radis, émincés", "1|portion de guacamole maison (voir fiche dédiée)"]]
+    ["Viande et marinade", ["{600 g} de bavette d'aloyau", "{3 gousse|gousses} d'ail", "{1 orange|oranges} (jus)", "{1 citron vert|citrons verts} (jus)", "{1 c. à café} de cumin moulu", "{1 c. à café} d'origan", "{3 c. à soupe} d'huile d'olive", "{1 c. à café} de sel, poivre"]],
+    ["Sauce crémeuse", ["{4 c. à soupe} de crème fraîche épaisse", "{1 citron vert|citrons verts} (jus)", "{2 c. à soupe} de mayonnaise"]],
+    ["Garnitures et dressage", ["{#12 tortilla|tortillas} de maïs (voir fiche dédiée, ou du commerce)", "{1 oignon blanc|oignons blancs}, ciselé{|s}", "{0.5 bouquet|bouquets} de coriandre fraîche", "{2 citron vert|citrons verts}, en quartiers", "{#4 radis|radis}, émincés", "{1 portion|portions} de guacamole maison (voir fiche dédiée)"]]
   ],
   etapes: [
     ["La marinade", [
@@ -104,11 +101,11 @@ window.RECETTES = [
   sous: "Simple et frais, à préparer minute",
   cat: "Apéro", cuisine: "Mexique", tags: ["avocat", "végé", "sans cuisson", "rapide"],
   img: "img/guacamole.jpg", pdf: "fiches/guacamole.pdf",
-  portions: { n: 4, u: "parts", note: "environ 300 g" }, total: 10,
+  portions: { n: 4, u: "parts", note: "environ {300 g}" }, total: 10,
   temps: [["10 min", "Préparation"]],
   nutri: [150, 2, 14, 8, 6], nutriNote: "Par part, à titre indicatif.",
   ingr: [
-    ["Guacamole", ["3|avocats bien mûrs", "1|citron vert (jus)", "0.5|oignon rouge, très finement ciselé", "1|tomate, épépinée et coupée en petits dés", "2|c. à soupe de coriandre fraîche, ciselée", "1|gousse d'ail, hachée finement (optionnel)", "0.5|piment jalapeño frais, épépiné et haché (optionnel)", "0.5|c. à café de sel, 1 pincée de poivre"]]
+    ["Guacamole", ["{#3 avocat bien mûr|avocats bien mûrs}", "{1 citron vert|citrons verts} (jus)", "{0.5 oignon rouge|oignons rouges}, très finement ciselé{|s}", "{1 tomate|tomates}, épépinée{|s} et coupée{|s} en petits dés", "{2 c. à soupe} de coriandre fraîche, ciselée", "{1 gousse|gousses} d'ail, hachée{|s} finement (optionnel)", "{0.5 piment jalapeño frais|piments jalapeños frais}, épépiné{|s} et haché{|s} (optionnel)", "{0.5 c. à café} de sel, {1 pincée|pincées} de poivre"]]
   ],
   etapes: [
     ["", [
@@ -129,14 +126,14 @@ window.RECETTES = [
   temps: [["15 min", "Repos pâte"], ["15 min", "Préparation"], ["1 à 1,5 min", "Cuisson / tortilla"]],
   nutri: [75, 2, 1, 15, 1.5], nutriNote: "Par tortilla, à titre indicatif.",
   ingr: [
-    ["Pâte", ["250|g de masa harina (farine de maïs nixtamalisée)", "300|ml d'eau tiède", "0.5|c. à café de sel"]]
+    ["Pâte", ["{250 g} de masa harina (farine de maïs nixtamalisée)", "{300 ml} d'eau tiède", "{0.5 c. à café} de sel"]]
   ],
   etapes: [
     ["", [
       ["Mélanger la pâte", "Dans un saladier, mélange la masa harina et le sel. Ajoute l'eau petit à petit en mélangeant à la main ou à la cuillère."],
       ["Pétrir", "Pétris 1 à 2 min jusqu'à obtenir une pâte souple, non collante, qui se tient comme de la pâte à modeler. Si trop sèche, ajoute un peu d'eau ; si trop collante, un peu de masa harina."],
       ["Laisser reposer", "Couvre la pâte d'un torchon humide ou de film plastique et laisse reposer 15 min, cela facilite l'étape suivante.", 900],
-      ["Diviser en boules", "Divise la pâte en 12 boules égales (environ la taille d'une balle de golf). Garde sous un torchon humide pendant le façonnage pour éviter qu'elles ne sèchent."],
+      ["Diviser en boules", "Divise la pâte en {#12 boule égale|boules égales} (environ la taille d'une balle de golf). Garde sous un torchon humide pendant le façonnage pour éviter qu'elles ne sèchent."],
       ["Aplatir", "Place une boule entre deux feuilles de papier sulfurisé ou de film plastique. Aplatis à la presse à tortillas ou au rouleau à pâtisserie jusqu'à un disque fin d'environ 2 à 3 mm."],
       ["Cuire", "Chauffe une poêle ou un comal à feu moyen-vif, sans matière grasse. Cuis chaque tortilla 30 à 45 secondes du premier côté, jusqu'à ce que des petites taches dorées apparaissent, puis retourne et cuis 45 à 60 secondes de l'autre côté. Elle doit légèrement gonfler par endroits."],
       ["Réserver au chaud", "Empile les tortillas cuites dans un torchon propre ou une tortillera pour les garder souples et chaudes jusqu'au service."]]]
@@ -153,15 +150,15 @@ window.RECETTES = [
   temps: [["35 min", "Préparation"]],
   nutri: [675, 33, 30, 68, 4], nutriNote: "Par personne, riz inclus, à titre indicatif.",
   ingr: [
-    ["", ["500|g de crevettes crues et décortiquées", "1|oignon", "3|oignons verts", "2|gousses d'ail", "1|morceau de gingembre frais (environ 2 cm)", "1|c. à soupe de citronnelle hachée surgelée", "0.5|c. à café de zeste de combava (facultatif)", "1|poivron (rouge de préférence)", "1|courgette moyenne", "1|tomate", "1|c. à soupe de pâte de curry vert", "400|ml de lait de coco (1 boîte)", "1-2|c. à soupe de nuoc-mam", "1|c. à café de sucre roux", "3|c. à soupe d'huile", "1|bouquet de basilic thaï ou de coriandre", "280|g de riz basmati (70 g par personne, cru)", "0.5|citron vert", "Poivre"]]
+    ["", ["{500 g} de crevettes crues et décortiquées", "{1 oignon|oignons}", "{3 oignon vert|oignons verts}", "{2 gousse|gousses} d'ail", "{1 morceau|morceaux} de gingembre frais (environ 2 cm)", "{1 c. à soupe} de citronnelle hachée surgelée", "{0.5 c. à café} de zeste de combava (facultatif)", "{1 poivron|poivrons} (rouge de préférence)", "{1 courgette moyenne|courgettes moyennes}", "{1 tomate|tomates}", "{1 c. à soupe} de pâte de curry vert", "{400 ml} de lait de coco ({1 boîte|boîtes})", "{1-2 c. à soupe} de nuoc-mam", "{1 c. à café} de sucre roux", "{3 c. à soupe} d'huile", "{1 bouquet|bouquets} de basilic thaï ou de coriandre", "{280 g} de riz basmati (70 g par personne, cru)", "{0.5 citron vert|citrons verts}", "Poivre"]]
   ],
   etapes: [
     ["", [
       ["Préparer les ingrédients", "Hache finement l'oignon, l'ail et les oignons verts. Râpe le gingembre. Coupe la tomate en morceaux, le poivron et la courgette en bâtonnets ou demi-lunes d'environ 1 cm. Hache la coriandre. Ouvre la boîte de lait de coco sans l'avoir secouée."],
-      ["Frire la pâte dans la crème de coco", "Dans une casserole, chauffe 1 cuillère à soupe d'huile et fais dorer les oignons verts, le gingembre et l'ail 1 minute. Ajoute la partie épaisse du dessus de la boîte de lait de coco et la pâte de curry vert. Fais revenir 2 à 3 minutes en remuant, jusqu'à ce que l'huile ressorte.", 150],
+      ["Frire la pâte dans la crème de coco", "Dans une casserole, chauffe {1 cuillère à soupe|cuillères à soupe} d'huile et fais dorer les oignons verts, le gingembre et l'ail 1 minute. Ajoute la partie épaisse du dessus de la boîte de lait de coco et la pâte de curry vert. Fais revenir 2 à 3 minutes en remuant, jusqu'à ce que l'huile ressorte.", 150],
       ["Préparer la sauce", "Verse le reste du lait de coco. Ajoute la citronnelle (sans la décongeler), le zeste de combava et le sucre. Laisse mijoter doucement 10 minutes. Mets la sauce de côté.", 600],
-      ["Cuire les légumes, puis les crevettes", "Dans une grande poêle, chauffe 2 cuillères à soupe d'huile. Fais revenir l'oignon et le poivron 3 à 4 minutes. Ajoute la courgette et cuis 2 minutes. Ajoute les crevettes jusqu'à ce qu'elles rosissent (2 à 3 minutes), puis la tomate. Mélange."],
-      ["Assembler et assaisonner", "Verse la sauce dans la poêle et laisse mijoter 5 minutes à feu doux : la courgette doit rester légèrement croquante. Ajoute 1 cuillère à soupe de nuoc-mam, goûte, puis rajoutes-en si besoin. Poivre. Hors du feu, ajoute le jus du citron vert.", 300],
+      ["Cuire les légumes, puis les crevettes", "Dans une grande poêle, chauffe {2 cuillère à soupe|cuillères à soupe} d'huile. Fais revenir l'oignon et le poivron 3 à 4 minutes. Ajoute la courgette et cuis 2 minutes. Ajoute les crevettes jusqu'à ce qu'elles rosissent (2 à 3 minutes), puis la tomate. Mélange."],
+      ["Assembler et assaisonner", "Verse la sauce dans la poêle et laisse mijoter 5 minutes à feu doux : la courgette doit rester légèrement croquante. Ajoute {1 cuillère à soupe|cuillères à soupe} de nuoc-mam, goûte, puis rajoutes-en si besoin. Poivre. Hors du feu, ajoute le jus du citron vert.", 300],
       ["Servir", "Sers bien chaud avec le basilic thaï ou la coriandre fraîche, et du riz basmati."]]]
   ],
   astuces: ["Le nuoc-mam remplace le sel : ajoute-le petit à petit en goûtant.", "Ne secoue pas la boîte de lait de coco, la crème épaisse doit rester au-dessus.", "Si la sauce est trop liquide, laisse réduire 2 à 3 minutes à découvert."],
@@ -175,20 +172,20 @@ window.RECETTES = [
   img: "img/linguine.jpg", pdf: "fiches/linguine.pdf",
   portions: { n: 4, u: "parts", note: "copieuses" }, total: 30,
   temps: [["15 min", "Préparation"], ["15 min", "Cuisson"], ["5 min", "Crevettes"]],
-  nutri: [780, 31, 36, 77, 3], nutriNote: "Par part, pour 300 g de crevettes décortiquées, à titre indicatif.",
+  nutri: [780, 31, 36, 77, 3], nutriNote: "Par part, pour 300 g de crevettes décortiquées pour 4 parts, à titre indicatif.",
   ingr: [
-    ["Pâtes et crevettes", ["400|g de linguine (Garofalo conseillées)", "300|g de crevettes crues (gambas), décortiquées avec la queue (environ 500 g entières)", "1|échalote, finement hachée", "40|g de beurre + 1 filet d'huile", "25|cl de vin blanc sec"]],
-    ["Mascarpone et citron", ["240|g de mascarpone, en deux fois : 130 g pour le bol, 110 g pour la sauce", "1.5|gros citron jaune non traité (2 s'ils sont petits) : jus et zeste"]],
+    ["Pâtes et crevettes", ["{400 g} de linguine (Garofalo conseillées)", "{300 g} de crevettes crues (gambas), décortiquées avec la queue (environ {500 g} entières)", "{1 échalote|échalotes}, finement hachée{|s}", "{40 g} de beurre + 1 filet d'huile", "{25 cl} de vin blanc sec"]],
+    ["Mascarpone et citron", ["{240 g} de mascarpone, en deux fois : {130 g} pour le bol, {110 g} pour la sauce", "{1.5 gros citron jaune|gros citrons jaunes} non traité{|s} (le double s'ils sont petits) : jus et zeste"]],
     ["Finition", ["Quelques feuilles de persil plat", "Sel, poivre"]]
   ],
   etapes: [
     ["", [
       ["Crevettes", "Retire la queue (et la tête ou la carapace s'il y en a) en gardant les queues, enlève la veine noire. Coupe peu : petites crevettes entières, grosses gambas en 2 ou 3 morceaux. Sèche-les bien au papier absorbant. Possible jusqu'à 30 min avant, couvert au frigo."],
       ["Pâtes", "Porte une grande casserole d'eau à ébullition, sale bien (environ 10 g par litre), puis cuis les linguine selon le temps indiqué sur le paquet, en remuant de temps en temps. Lance le beurre aux queues quand il reste environ 10 min."],
-      ["Mascarpone citronné", "Dans un grand saladier, mélange 130 g de mascarpone avec le jus du citron et les 2/3 du zeste, une pincée de sel et du poivre. Détends avec 2 c. à soupe d'eau de cuisson pour obtenir une crème lisse."]]],
+      ["Mascarpone citronné", "Dans un grand saladier, mélange {130 g} de mascarpone avec le jus du citron et les 2/3 du zeste, une pincée de sel et du poivre. Détends avec {2 c. à soupe} d'eau de cuisson pour obtenir une crème lisse."]]],
     ["Sauce et assemblage", [
-      ["Saisir les crevettes", "Dans une sauteuse à feu vif (10-11 sur 14, sans boost), fais chauffer 20 g de beurre avec un filet d'huile. Fais revenir les queues 2 à 3 min en les écrasant à la spatule, puis sors-les à l'écumoire. Ajoute les crevettes sans les tasser, sale et poivre bien, et cuis 1 min 30 à 2 min sans y toucher la première minute : retire-les dans une assiette dès qu'elles sont roses et presque opaques, le cœur encore un peu translucide."],
-      ["Sauce", "Baisse à feu moyen (6-7), ajoute les 20 g de beurre restants et l'échalote, laisse-la colorer. Verse le vin blanc, gratte les sucs au fond et laisse réduire de moitié (environ 2 min). Baisse le feu, ajoute les 110 g de mascarpone restants, puis remets les crevettes 30 s, juste pour les réchauffer. Coupe le feu, sale, goûte, poivre et ajoute le persil haché."],
+      ["Saisir les crevettes", "Dans une sauteuse à feu vif (10-11 sur 14, sans boost), fais chauffer {20 g} de beurre avec un filet d'huile. Fais revenir les queues 2 à 3 min en les écrasant à la spatule, puis sors-les à l'écumoire. Ajoute les crevettes sans les tasser, sale et poivre bien, et cuis 1 min 30 à 2 min sans y toucher la première minute : retire-les dans une assiette dès qu'elles sont roses et presque opaques, le cœur encore un peu translucide."],
+      ["Sauce", "Baisse à feu moyen (6-7), ajoute les {20 g} de beurre restants et l'échalote, laisse-la colorer. Verse le vin blanc, gratte les sucs au fond et laisse réduire de moitié (environ 2 min). Baisse le feu, ajoute les {110 g} de mascarpone restants, puis remets les crevettes 30 s, juste pour les réchauffer. Coupe le feu, sale, goûte, poivre et ajoute le persil haché."],
       ["Assembler", "Égoutte les pâtes en gardant une tasse d'eau de cuisson. Verse-les aussitôt dans le saladier et mélange vivement en ajoutant l'eau petit à petit, jusqu'à ce que les pâtes soient nappées et brillantes. Ajoute les crevettes et leur sauce, le reste du zeste, goûte et ajuste le sel si besoin. Sers tout de suite bien chaud."]]]
   ],
   astuces: ["Pâtes et crevettes se cuisent au dernier moment, juste avant de servir.", "Crevettes saisies seules puis réservées : elles dorent et restent tendres au lieu de devenir caoutchouteuses.", "Le mascarpone est très doux et absorbe le sel : sale à chaque étape (eau, crème citronnée, crevettes, sauce) et goûte avant de servir.", "Agrumes : orange, clémentine ou pomelo rose, à la place du citron ou en mélange.", "Version de fête : homard ou langoustines à la place des crevettes."],
@@ -204,9 +201,9 @@ window.RECETTES = [
   temps: [["30 min", "Préparation"], ["30 min", "Mijotage"], ["35 min", "Four"], ["15 min", "Repos"]],
   nutri: [695, 37, 36, 53, 3], nutriNote: "Par part, à titre indicatif.",
   ingr: [
-    ["Pour le ragù", ["300|g de bœuf haché", "150|g de chair à saucisse", "100|g de pancetta en tranches fines", "1|oignon", "2|carottes", "1|branche de céleri", "2|c. à soupe de concentré de tomate", "15|cl de vin rouge", "400|ml de sauce tomate toute faite", "20|cl de lait", "2|feuilles de laurier", "1|carré de chocolat noir 70 % (optionnel)", "1|croûte de parmesan propre (optionnel)"]],
-    ["Pour la béchamel", ["70|cl de lait", "50|g de beurre", "50|g de farine", "1|belle pincée de noix de muscade", "30|g de parmesan râpé, poivre"]],
-    ["Pour le montage", ["250|g de feuilles de lasagnes sèches", "100|g de parmesan râpé", "20|cl de lait (versé dans le plat)"]]
+    ["Pour le ragù", ["{300 g} de bœuf haché", "{150 g} de chair à saucisse", "{100 g} de pancetta en tranches fines", "{1 oignon|oignons}", "{2 carotte|carottes}", "{1 branche|branches} de céleri", "{2 c. à soupe} de concentré de tomate", "{15 cl} de vin rouge", "{400 ml} de sauce tomate toute faite", "{20 cl} de lait", "{#2 feuille|feuilles} de laurier", "{#1 carré|carrés} de chocolat noir 70 % (optionnel)", "{#1 croûte|croûtes} de parmesan propre{|s} (optionnel)"]],
+    ["Pour la béchamel", ["{70 cl} de lait", "{50 g} de beurre", "{50 g} de farine", "{1 belle pincée|belles pincées} de noix de muscade", "{30 g} de parmesan râpé, poivre"]],
+    ["Pour le montage", ["{250 g} de feuilles de lasagnes sèches", "{100 g} de parmesan râpé", "{20 cl} de lait (versé dans le plat)"]]
   ],
   etapes: [
     ["Le ragù", [
@@ -214,13 +211,13 @@ window.RECETTES = [
       ["Saisir les viandes (15 min)", "Dans une grande cocotte, fais revenir la pancetta à sec 4 min, elle rend sa graisse. Ajoute le bœuf et la chair à saucisse en plusieurs fois pour bien les colorer, puis réserve."],
       ["Faire fondre les légumes (8 min)", "Dans la graisse de la cocotte (retires-en une partie s'il y en a beaucoup), fais revenir doucement oignon, carottes et céleri jusqu'à ce qu'ils soient fondants. Pas de sel.", 480],
       ["Déglacer (6 min)", "Remets les viandes, ajoute le concentré de tomate et mélange 2 min. Verse le vin et laisse-le réduire presque à sec."],
-      ["Mijoter (30 min)", "Ajoute la sauce tomate, 20 cl de lait, le laurier, la croûte de parmesan et le chocolat. Poivre. Mijote sans couvercle, à feu moyen-doux, en remuant régulièrement.", 1800],
+      ["Mijoter (30 min)", "Ajoute la sauce tomate, {20 cl} de lait, le laurier, la croûte de parmesan et le chocolat. Poivre. Mijote sans couvercle, à feu moyen-doux, en remuant régulièrement.", 1800],
       ["Finaliser", "Retire le laurier et la croûte. Goûte et sale seulement si nécessaire. Si le ragù est trop liquide, laisse-le 5 à 10 min de plus à feu vif en remuant."]]],
     ["La béchamel (pendant le mijotage)", [
-      ["Béchamel (10 min)", "Fais fondre le beurre, ajoute la farine et mélange 1 min. Verse les 70 cl de lait petit à petit en fouettant, jusqu'à épaississement. Ajoute la muscade, le poivre et 30 g de parmesan."]]],
+      ["Béchamel (10 min)", "Fais fondre le beurre, ajoute la farine et mélange 1 min. Verse les {70 cl} de lait petit à petit en fouettant, jusqu'à épaississement. Ajoute la muscade, le poivre et {30 g} de parmesan."]]],
     ["Montage et cuisson", [
       ["Monter", "Dans un grand plat à gratin, étale une fine couche de ragù, puis une couche de lasagnes, du ragù, de la béchamel et un peu de parmesan. Répète jusqu'à épuisement, en finissant par des pâtes entièrement recouvertes de béchamel et le reste du parmesan."],
-      ["Enfourner (35 min)", "Verse délicatement 20 cl de lait directement dans le plat, sur le côté. Cuis à 180 °C en chaleur tournante.", 2100],
+      ["Enfourner (35 min)", "Verse délicatement {20 cl} de lait directement dans le plat, sur le côté. Cuis à 180 °C en chaleur tournante.", 2100],
       ["Laisser reposer (15 min)", "Laisse reposer avant de couper et servir.", 900]]]
   ],
   astuces: ["Ne sale qu'à la fin : la sauce du commerce, la pancetta et le parmesan sont déjà salés.", "Un mijotage de 30 min donne un ragù moins rond qu'avec 3 h. Avec 1 h 15, la différence se sent nettement.", "Le lait versé dans le plat à la fin garde les pâtes moelleuses."],
@@ -231,12 +228,12 @@ window.RECETTES = [
   sous: "Beignets antillais, thym, ciboulette et piment",
   cat: "Apéro", cuisine: "Antilles", tags: ["poisson", "morue", "friture", "friteuse"],
   img: "img/accras.jpg", pdf: "fiches/accras.pdf",
-  portions: { n: 4, u: "parts", note: "environ 26 accras" }, total: 45,
-  temps: [["24 h si salée", "Dessalage"], ["20 min", "Préparation"], ["3 à 4 min", "Friture"], ["4 à 5", "Fournées"]],
-  nutri: [400, 18, 14, 48, 2], nutriNote: "Par part (environ 50 g d'huile absorbée au total), à titre indicatif.",
-  avant: "Le dessalage. Morue déjà dessalée (ou vendue prête à cuire) : rien à faire. Morue salée : compte environ 200 à 250 g de morue salée, à faire dessaler 24 h au frais dans de l'eau froide, en changeant l'eau 3 à 4 fois. Goûte un petit morceau avant de l'utiliser.",
+  portions: { n: 4, u: "parts", note: "environ {#26 accra|accras}" }, total: 45,
+  temps: [["24 h si salée", "Dessalage"], ["20 min", "Préparation"], ["3 à 4 min", "Friture"], ["{#4-5}", "Fournées"]],
+  nutri: [400, 18, 14, 48, 2], nutriNote: "Par part (environ 50 g d'huile absorbée pour 4 parts), à titre indicatif.",
+  avant: "Le dessalage. Morue déjà dessalée (ou vendue prête à cuire) : rien à faire. Morue salée : compte environ {200-250 g} de morue salée, à faire dessaler 24 h au frais dans de l'eau froide, en changeant l'eau 3 à 4 fois. Goûte un petit morceau avant de l'utiliser.",
   ingr: [
-    ["Pour la pâte", ["250|g de farine de blé, tamisée", "10-20|cl d'eau (1/2 à 1 verre), à ajuster", "250|g de morue dessalée (ou salée, à dessaler)", "3|brins de ciboulette (ou cives)", "2|gousses d'ail", "1|c. à café de thym", "1|pointe de piment", "Poivre, sel (très peu, voir conseils)"]],
+    ["Pour la pâte", ["{250 g} de farine de blé, tamisée", "{10-20 cl} d'eau ({0.5-1 verre|verres}), à ajuster", "{250 g} de morue dessalée (ou salée, à dessaler)", "{#3 brin|brins} de ciboulette (ou cives)", "{2 gousse|gousses} d'ail", "{1 c. à café} de thym", "{1 pointe|pointes} de piment", "Poivre, sel (très peu, voir conseils)"]],
     ["Pour la friture", ["Huile de friture (friteuse)", "Papier absorbant blanc"]]
   ],
   etapes: [
@@ -250,7 +247,7 @@ window.RECETTES = [
       ["Frire (3 à 4 min par fournée)", "Cuis par 5 ou 6 à la fois, sans surcharger la friteuse. Retourne-les à mi-cuisson : ils sont prêts quand ils sont dorés des deux côtés.", 210],
       ["Égoutter et servir", "Retire-les de la friture et égoutte-les sur du papier absorbant blanc. Sers chaud."]]]
   ],
-  astuces: ["Même une morue dessalée garde du sel : goûte la pâte avant d'en rajouter.", "La recette d'origine n'a ni levure ni œuf : les accras sont denses. Pour plus de gonflant, 1/2 sachet de levure chimique dans la farine (ajout, pas dans l'original).", "Quantité de morue (250 g) et température (180 °C) non précisées dans la recette d'origine : j'ai retenu des valeurs courantes.", "Même base de pâte pour d'autres accras : aubergine, carottes, restes de poisson ou de viande."],
+  astuces: ["Même une morue dessalée garde du sel : goûte la pâte avant d'en rajouter.", "La recette d'origine n'a ni levure ni œuf : les accras sont denses. Pour plus de gonflant, {0.5 sachet|sachets} de levure chimique dans la farine (ajout, pas dans l'original).", "Quantité de morue (250 g pour 4 parts) et température (180 °C) non précisées dans la recette d'origine : j'ai retenu des valeurs courantes.", "Même base de pâte pour d'autres accras : aubergine, carottes, restes de poisson ou de viande."],
   avec: []
 }
 ];
