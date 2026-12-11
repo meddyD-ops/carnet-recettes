@@ -249,5 +249,48 @@ window.RECETTES = [
   ],
   astuces: ["Même une morue dessalée garde du sel : goûte la pâte avant d'en rajouter.", "La recette d'origine n'a ni levure ni œuf : les accras sont denses. Pour plus de gonflant, {0.5 sachet|sachets} de levure chimique dans la farine (ajout, pas dans l'original).", "Quantité de morue (250 g pour 4 parts) et température (180 °C) non précisées dans la recette d'origine : j'ai retenu des valeurs courantes.", "Même base de pâte pour d'autres accras : aubergine, carottes, restes de poisson ou de viande."],
   avec: []
+},
+{
+  id: "tartiflette", titre: "Tartiflette savoyarde au Reblochon",
+  sous: "Gratin de pommes de terre, lardons fumés, oignons fondants et vin blanc",
+  cat: "Plats", cuisine: "France", tags: ["fromage", "pommes de terre", "four", "lardons", "porc", "gratin", "hiver"],
+  img: "img/tartiflette.jpg", pdf: "fiches/tartiflette.pdf",
+  portions: { n: 4, u: "parts" }, total: 75,
+  temps: [["20 min", "Préparation"], ["20 min", "Cuisson à la poêle"], ["25 à 35 min", "Four"], ["8 à 10 min", "Repos"]],
+  nutri: [800, 41, 46, 49, 5], nutriNote: "Par part, sans beurre à l'ail ni crème (avec les deux : env. 930 kcal), excédent de gras des lardons retiré. Recalculé à titre indicatif : la fiche d'origine annonce 500 kcal, nettement sous-estimé.",
+  avant: "Sors le Reblochon du frigo à l'avance : un fromage à température ambiante fond de façon plus homogène.",
+  ingr: [
+    ["Ingrédients", ["{1 kg} de pommes de terre à chair ferme (Charlotte, rouges ou Yukon Gold), en morceaux de 3 à 4 cm", "{300 g} de lardons fumés ou poitrine fumée, en lardons", "{2 oignon moyen|oignons moyens} émincé{|s}", "{1 Reblochon|Reblochons} ({450-500 g}), à température ambiante", "{125 ml} de vin blanc sec", "{30 ml} de beurre à l'ail ({2 c. à soupe}), optionnel", "{80 ml} de crème 35 %, optionnel (pour une tartiflette plus coulante)", "Poivre noir fraîchement moulu"]]
+  ],
+  etapes: [
+    ["Préparation", [
+      ["Préchauffer", "Préchauffe le four à 180 °C. Utilise un plat de 30 × 20 cm."],
+      ["Précuire les pommes de terre (10 à 14 min)", "Cuis les pommes de terre dans l'eau, départ à froid, jusqu'à ce qu'elles soient tendres mais fermes : un couteau doit rentrer facilement sans qu'elles s'écrasent. Égoutte.", 720],
+      ["Dorer les lardons (8 à 10 min)", "Cuis les lardons dans une poêle froide à feu moyen jusqu'à ce qu'ils soient dorés. Retire l'excédent de gras si nécessaire (garde {2-3 c. à soupe}).", 540],
+      ["Faire fondre les oignons (6 à 8 min)", "Ajoute les oignons et cuis jusqu'à ce qu'ils soient fondants. Ajoute le beurre à l'ail (optionnel) dans la dernière minute, pour que l'ail ne brûle pas.", 420],
+      ["Déglacer (1 à 2 min)", "Déglace au vin blanc, gratte le fond et laisse réduire. Poivre.", 90]]],
+    ["Montage et cuisson", [
+      ["Monter", "Mélange les pommes de terre et les lardons aux oignons dans le plat. Ajoute la crème (optionnel)."],
+      ["Ajouter le Reblochon", "Coupe le Reblochon en deux dans l'épaisseur et dépose-le sur le dessus, croûte vers le haut."],
+      ["Enfourner (25 à 35 min)", "Cuis jusqu'à ce que ce soit bouillonnant et bien fondu.", 1800],
+      ["Gratiner (1 à 2 min, optionnel)", "Passe sous le gril pour dorer le dessus, en surveillant de près.", 90],
+      ["Laisser reposer (8 à 10 min)", "Laisse reposer avant de servir : le fromage se raffermit et les parts se coupent proprement.", 540]]]
+  ],
+  astuces: [
+    "Pas besoin de sel la plupart du temps : lardons fumés et Reblochon salent déjà le plat. Le poivre suffit.",
+    "Prends des pommes de terre à chair ferme : les farineuses deviennent molles et tournent en purée. Charlotte idéale ; rouges, Yukon Gold ou grenaille conviennent aussi.",
+    "Pommes de terre encore fermes après cuisson : elles n'étaient pas assez précuites, ou les morceaux étaient trop gros.",
+    "Tartiflette grasse : trop de graisse de lardons laissée dans la poêle. Retire l'excédent après coloration et garde juste ce qu'il faut pour les oignons.",
+    "Taille du plat : trop petit et profond, il chauffe moins vite à cœur ; trop large, la tartiflette dessèche plus vite.",
+    "Crème : la 35 % donne le résultat le plus onctueux, la 15 % fonctionne aussi, un peu moins riche.",
+    "Remplacer le Reblochon : raclette (fonte excellente), brie (très fondant) ou camembert (plus de caractère).",
+    "Remplacer le porc fumé : pancetta (moins fumée) ou jambon (plus maigre : ajoute un peu de beurre ou d'huile pour les oignons).",
+    "Sans vin blanc : un petit fond de bouillon (moins d'acidité), ou un trait d'eau avec très peu de vinaigre doux.",
+    "À l'avance : précuis les pommes de terre, fais lardons et oignons, monte le plat et réfrigère. Cuis juste avant de servir, en ajoutant quelques minutes.",
+    "Réchauffer sans assécher : couvre de papier aluminium et réchauffe à 160 °C. Un petit trait de crème sur les bords aide beaucoup.",
+    "À servir avec une salade verte vinaigrette ou une salade César."
+  ],
+  source: "D'après Chef Dumas (micheldumas.com).",
+  avec: []
 }
 ];
