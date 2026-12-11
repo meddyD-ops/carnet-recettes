@@ -8,7 +8,7 @@ window.RECETTES = [
   id: "poulet-general-tao", titre: "Poulet du général Tao",
   sous: "Poulet croustillant en double friture, laqué gingembre, ail et piment",
   cat: "Plats", cuisine: "Chine", tags: ["poulet", "viande", "friture", "friteuse", "épicé", "riz", "wok"],
-  img: "img/poulet-general-tao.jpg", pdf: "fiches/poulet-general-tao.pdf",
+  img: "img/IMG_2278.webp", pdf: "fiches/poulet_du_general_tao.pdf",
   portions: { n: 4, u: "parts" }, total: 60,
   temps: [["30 min", "Préparation"], ["2 x 1 min", "Friture"], ["selon paquet", "Riz"]],
   nutri: [1550, 70, 75, 150, 4], nutriNote: "Par part, riz compris. Estimation indicative : env. 100 ml d'huile de sésame et 120 g d'huile de friture absorbée au total. C'est le poste le plus incertain.",
