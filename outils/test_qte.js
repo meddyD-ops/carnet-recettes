@@ -2,7 +2,7 @@
 global.window = globalThis;
 const path = require('path'); require(path.join(__dirname, '..', 'qte.js')); require(path.join(__dirname, '..', 'recettes.js'));
 const R = window.RECETTES, Q = window.QTE; let bad = 0;
-const all = r => [r.portions.note, r.avant, ...r.temps.map(t=>t[0]), ...r.ingr.flatMap(g=>g[1]), ...r.etapes.flatMap(g=>g[1].map(s=>s[1])), ...r.astuces].filter(Boolean);
+const all = r => [r.portions.note, r.avant, ...r.temps.map(t=>t[0]), ...r.ingr.flatMap(g=>g[1]), ...r.etapes.flatMap(g=>g[1].map(s=>s[1])), ...r.astuces, ...r.etapes.flatMap(g=>g[1].flatMap(s=>Q.liens(r, s.slice(2).find(Array.isArray)).items))].filter(Boolean);
 const ids = new Set();
 for (const r of R) {
   if (ids.has(r.id)) { console.log('ID EN DOUBLE', r.id); bad++; } ids.add(r.id);
@@ -13,6 +13,8 @@ for (const r of R) {
       if (/[{}]|NaN|undefined|Infinity/.test(o) || /(^|\s)0(\s|$)/.test(o)) { console.log('PROBLEME', r.id, n, '|', t, '=>', o); bad++; }
     }
   }
+  // ingrédients des étapes : chaque repère doit désigner une seule ligne
+  for (const s of r.etapes.flatMap(g=>g[1])) { const o = Q.liens(r, s.slice(2).find(Array.isArray)); o.err.forEach(e => { console.log('REPERE', r.id, '|', s[0], '|', e); bad++; }); }
   // à 1x, le texte rendu doit être exactement le texte sans accolades (hors accords)
   for (const t of all(r)) {
     const o = Q.render(t, 1);
