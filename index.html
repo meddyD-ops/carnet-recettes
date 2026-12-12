@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Le carnet de recettes</title>
+<script>try{if(localStorage.getItem("accent")==="terra")document.documentElement.dataset.accent="terra"}catch(e){}</script>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -20,6 +21,7 @@
    COLOUR and TYPE: ardoise sombre, vert sauge en accent, terracotta pour les minuteurs; Unbounded + Manrope.
    LAYOUT: une colonne au téléphone, grille 2 puis 3 colonnes; fiche en une page avec barre d'action en bas. */
 :root{color-scheme:light dark;--bg:light-dark(#F3F2EC,#111111);--sf:light-dark(#FFFFFF,#1B1B1B);--sf2:light-dark(#E9E7DF,#262626);--ink:light-dark(#151716,#F2F2F0);--mu:light-dark(#5E625D,#9E9E9E);--ln:light-dark(#DAD7CC,#2E2E2E);--lime:#7FBF95;--limeink:light-dark(#2F6B45,#7FBF95);--pim:#EC7E5E;--onl:#0F1A15}
+:root[data-accent=terra]{--lime:#EC7E5E;--limeink:light-dark(#A8462C,#EC7E5E);--pim:#7FBF95;--onl:#2A1209}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%}
@@ -39,10 +41,13 @@ button{font:inherit;color:inherit;cursor:pointer}
 .top{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:12px 0 18px}
 .top h1{font-size:clamp(34px,9vw,52px)}
 .top h1{display:flex;align-items:center;gap:.28em}
-.top h1 .tt span{color:var(--limeink)}
+.top h1 .tt span{color:light-dark(#2F6B45,#7FBF95)}
 .top h1 .lg{width:1.3em;height:1.3em;flex:none;margin-top:-.15em}
 .lg .b1{stop-color:light-dark(#CBD6BA,#E4EDD5)}.lg .b2{stop-color:light-dark(#97A288,#B1BAA1)}.lg .f2{stop-color:light-dark(#7B836D,#909783)}.lg .s1{stop-color:light-dark(#AEBB99,#DDE8C9)}
-.count{font-size:13px;color:var(--mu);white-space:nowrap;padding-bottom:6px}
+.count{font-size:13px;color:var(--mu);white-space:nowrap}
+.tr{display:flex;flex-direction:column;align-items:flex-end;gap:10px;padding-bottom:6px}
+.sw{width:22px;height:22px;flex:none;border-radius:50%;border:2px solid var(--ln);padding:0;background:linear-gradient(135deg,#7FBF95 50%,#EC7E5E 50%);transition:transform .3s}
+:root[data-accent=terra] .sw{transform:rotate(180deg)}
 .bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 6px}
 .srch{display:flex;align-items:center;gap:10px;background:var(--sf);border:1px solid var(--ln);border-radius:16px;padding:0 14px;height:52px}
 .srch i{font-size:20px;color:var(--mu)}
@@ -77,7 +82,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 </style>
 <main id="home">
   <div class="wrap">
-    <header class="top"><h1><svg class="lg" viewBox="7 5 50 55" aria-hidden="true"><defs><linearGradient id="lgB" x1="0" y1="0" x2="0.55" y2="1"><stop offset="0" class="b1"/><stop offset="1" class="b2"/></linearGradient><linearGradient id="lgF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="b2"/><stop offset="1" class="f2"/></linearGradient><linearGradient id="lgS" x1="0" y1="1" x2="0" y2="0"><stop offset="0" class="s1"/><stop offset="1" class="s1" stop-opacity="0.25"/></linearGradient></defs><path d="M30 31L49 9M35 31L54 13" stroke="#BE624A" stroke-width="3.6" stroke-linecap="round"/><path d="M30 31L49 9M35 31L54 13" transform="translate(-0.35 -0.3)" stroke="#F0A794" stroke-width="1" stroke-linecap="round" stroke-opacity="0.7"/><path d="M19 23c-3-4 3-6 0-12M27 23c-3-4 3-6 0-12" fill="none" stroke="url(#lgS)" stroke-width="3.6" stroke-linecap="round"/><rect x="21" y="51" width="22" height="4" rx="2" fill="url(#lgF)"/><path d="M9 28h46a23 21 0 0 1-46 0z" fill="url(#lgB)"/></svg><span class="tt">Le <span>carnet</span></span></h1><div class="count" id="count"></div></header>
+    <header class="top"><h1><svg class="lg" viewBox="7 5 50 55" aria-hidden="true"><defs><linearGradient id="lgB" x1="0" y1="0" x2="0.55" y2="1"><stop offset="0" class="b1"/><stop offset="1" class="b2"/></linearGradient><linearGradient id="lgF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="b2"/><stop offset="1" class="f2"/></linearGradient><linearGradient id="lgS" x1="0" y1="1" x2="0" y2="0"><stop offset="0" class="s1"/><stop offset="1" class="s1" stop-opacity="0.25"/></linearGradient></defs><path d="M30 31L49 9M35 31L54 13" stroke="#BE624A" stroke-width="3.6" stroke-linecap="round"/><path d="M30 31L49 9M35 31L54 13" transform="translate(-0.35 -0.3)" stroke="#F0A794" stroke-width="1" stroke-linecap="round" stroke-opacity="0.7"/><path d="M19 23c-3-4 3-6 0-12M27 23c-3-4 3-6 0-12" fill="none" stroke="url(#lgS)" stroke-width="3.6" stroke-linecap="round"/><rect x="21" y="51" width="22" height="4" rx="2" fill="url(#lgF)"/><path d="M9 28h46a23 21 0 0 1-46 0z" fill="url(#lgB)"/></svg><span class="tt">Le <span>carnet</span></span></h1><div class="tr"><div class="count" id="count"></div><button class="sw" id="sw" aria-label="Inverser les couleurs : vert ou terracotta en accent" title="Inverser les couleurs"></button></div></header>
   </div>
   <div class="bar"><div class="wrap">
     <label class="srch"><i class="ti ti-search" aria-hidden="true"></i><input id="q" type="search" placeholder="Crevettes, coco, tacos..." autocomplete="off" aria-label="Rechercher une recette"><button id="qx" aria-label="Effacer la recherche"><i class="ti ti-x"></i></button></label>
@@ -195,6 +200,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 </section>
 <div class="timer" id="tmr"><span id="tmrL"></span><b id="tmrV"></b><button id="tmrX" aria-label="Arrêter le minuteur"><i class="ti ti-x"></i></button></div>
 
+<script>document.getElementById("sw").onclick=function(){var r=document.documentElement,t=r.dataset.accent==="terra";if(t)delete r.dataset.accent;else r.dataset.accent="terra";try{localStorage.setItem("accent",t?"vert":"terra")}catch(e){}};</script>
 <script src="qte.js"></script>
 <script src="recettes.js"></script>
 <script>
