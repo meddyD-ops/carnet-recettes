@@ -8,7 +8,7 @@
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="Recettes">
-<meta name="theme-color" content="#101211">
+<meta name="theme-color" content="#111111">
 <meta name="claude:search" content="Carnet de recettes personnel en ligne, pensé pour le téléphone. On y cherche une recette par nom, ingrédient ou cuisine, on filtre par catégorie, puis on ouvre une fiche avec portions ajustables, minuteurs et un mode cuisine étape par étape. Look d'appli sombre avec grandes photos de plats et accents vert sauge.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
@@ -19,7 +19,7 @@
    PICTURE: les photos des plats, pleine largeur, avec le temps total en gros chiffre.
    COLOUR and TYPE: ardoise sombre, vert sauge en accent, terracotta pour les minuteurs; Unbounded + Manrope.
    LAYOUT: une colonne au téléphone, grille 2 puis 3 colonnes; fiche en une page avec barre d'action en bas. */
-:root{color-scheme:light dark;--bg:light-dark(#F3F2EC,#101211);--sf:light-dark(#FFFFFF,#1A1D1B);--sf2:light-dark(#E9E7DF,#242826);--ink:light-dark(#151716,#F1F2EE);--mu:light-dark(#5E625D,#9CA29C);--ln:light-dark(#DAD7CC,#2C302E);--lime:#7FBF95;--limeink:light-dark(#2F6B45,#7FBF95);--pim:#EC7E5E;--onl:#0F1A15}
+:root{color-scheme:light dark;--bg:light-dark(#F3F2EC,#111111);--sf:light-dark(#FFFFFF,#1B1B1B);--sf2:light-dark(#E9E7DF,#262626);--ink:light-dark(#151716,#F2F2F0);--mu:light-dark(#5E625D,#9E9E9E);--ln:light-dark(#DAD7CC,#2E2E2E);--lime:#7FBF95;--limeink:light-dark(#2F6B45,#7FBF95);--pim:#EC7E5E;--onl:#0F1A15}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%}
@@ -157,27 +157,27 @@ button{font:inherit;color:inherit;cursor:pointer}
 <div class="act" id="act"><button class="pdf" id="pdfBtn" aria-label="Fiche PDF"><i class="ti ti-file-type-pdf"></i><span>Fiche</span></button><button class="pdf" id="prBtn" aria-label="Imprimer" style="display:none"><i class="ti ti-printer"></i></button><button class="go" id="goBtn"><i class="ti ti-chef-hat"></i>Mode cuisine</button></div>
 
 <style>
-#cook{position:fixed;inset:0;z-index:50;background:#0B0C0B;color:#F1F2EE;display:none;flex-direction:column;padding:max(14px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-left)) max(14px,env(safe-area-inset-bottom))}
+#cook{position:fixed;inset:0;z-index:50;background:#0C0C0C;color:#F2F2F0;display:none;flex-direction:column;padding:max(14px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-left)) max(14px,env(safe-area-inset-bottom))}
 .ch{display:flex;align-items:center;gap:12px}
-.ch .t{flex:1;font-size:14px;color:#9CA29C;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ib{width:46px;height:46px;border-radius:50%;border:0;background:#1E211F;color:#F1F2EE;font-size:21px;display:grid;place-items:center;flex:none}
-.prog{height:5px;background:#242826;border-radius:9px;margin:14px 0 0;overflow:hidden}
+.ch .t{flex:1;font-size:14px;color:#9E9E9E;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ib{width:46px;height:46px;border-radius:50%;border:0;background:#202020;color:#F2F2F0;font-size:21px;display:grid;place-items:center;flex:none}
+.prog{height:5px;background:#262626;border-radius:9px;margin:14px 0 0;overflow:hidden}
 .prog i{display:block;height:100%;background:var(--lime);border-radius:9px;transition:width .3s}
 .cb{flex:1;overflow-y:auto;padding:28px 0 16px;display:flex;flex-direction:column}
 .cb .g{color:var(--lime);font-size:13px;font-weight:700}
-.cb .n{font:700 clamp(56px,16vw,96px)/1 Unbounded,sans-serif;color:#2E332F;margin:6px 0 4px}
+.cb .n{font:700 clamp(56px,16vw,96px)/1 Unbounded,sans-serif;color:#313131;margin:6px 0 4px}
 .cb h2{font-size:clamp(24px,6.5vw,36px);margin-bottom:16px}
 .cb p{font-size:clamp(19px,5vw,24px);line-height:1.5;margin:0;max-width:34ch}
 .cb .tbtn{height:48px;font-size:16px;margin-top:22px;align-self:flex-start}
 .cf{display:flex;gap:10px}
 .cf button{height:64px;border-radius:20px;border:0;font-size:17px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px}
-.cf .pv{width:72px;background:#1E211F;color:#F1F2EE}
+.cf .pv{width:72px;background:#202020;color:#F2F2F0}
 .cf .nx{flex:1;background:var(--lime);color:var(--onl)}
-.wl{font-size:12px;color:#9CA29C;text-align:center;margin-top:8px;min-height:18px}
-.sheet{position:absolute;left:0;right:0;bottom:0;max-height:72%;overflow-y:auto;background:#1A1D1B;border-radius:24px 24px 0 0;padding:18px 20px max(24px,env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .25s}
+.wl{font-size:12px;color:#9E9E9E;text-align:center;margin-top:8px;min-height:18px}
+.sheet{position:absolute;left:0;right:0;bottom:0;max-height:72%;overflow-y:auto;background:#1B1B1B;border-radius:24px 24px 0 0;padding:18px 20px max(24px,env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .25s}
 .sheet.on{transform:none}
-.sheet .ing li{border-color:#2C302E}
-.sheet .ing li::before{border-color:#3A3F3B}
+.sheet .ing li{border-color:#2E2E2E}
+.sheet .ing li::before{border-color:#3C3C3C}
 .sheet h3{font-size:17px;display:flex;justify-content:space-between;align-items:center}
 .timer{position:fixed;z-index:60;right:14px;bottom:calc(84px + env(safe-area-inset-bottom));display:none;align-items:center;gap:8px;background:var(--pim);color:#1A0A05;border-radius:999px;padding:6px 6px 6px 16px;font-weight:700}
 .timer b{font:700 18px Unbounded,sans-serif;font-variant-numeric:tabular-nums}
