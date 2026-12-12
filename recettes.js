@@ -10,7 +10,7 @@ window.RECETTES = [
   id: "boeuf-brocoli", titre: "Bœuf au brocoli",
   sous: "Bavette saisie au wok, brocoli croquant, sauce d'huître et nouilles de blé",
   cat: "Plats", cuisine: "Chine", tags: ["bœuf", "viande", "nouilles", "wok", "brocoli", "rapide"],
-  img: "img/boeuf-brocoli.jpg", pdf: "fiches/boeuf-brocoli.pdf",
+  img: "img/IMG_2294.jpeg", pdf: "fiches/boeuf-brocoli.pdf",
   portions: { n: 4, u: "parts" }, total: 45,
   temps: [["30 min", "Préparation"], ["15 min", "Cuisson"]],
   nutri: [750, 49, 28, 72, 7], nutriNote: "Par part, nouilles comprises. Estimation indicative avec de la bavette ; un peu plus gras avec de la basse-côte. Sans les nouilles : env. 480 kcal.",
