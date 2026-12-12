@@ -15,7 +15,7 @@ window.RECETTES = [
   temps: [["20 min", "Préparation"], ["3-4 + 1-2 min", "Friture"], ["15 min + repos", "Riz"]],
   nutri: [895, 41, 29, 112, 2], nutriNote: "Par part, riz compris. Estimation indicative, en comptant env. 60 g d'huile de friture absorbée au total. Sans le riz : env. 575 kcal.",
   ingr: [
-    ["Poulet croustillant", ["{600 g} de hauts de cuisse de poulet désossés, sans peau", "{60 g} de farine + {60 g} de maïzena", "{5 g} de sel fin ({1 c. à café})", "{1 c. à café} de poudre d'ail", "{1 c. à café} de poudre d'oignon", "{#1 gros œuf|gros œufs} battu{|s} (facultatif)", "Huile neutre pour friture"]],
+    ["Poulet croustillant", ["{800 g} de hauts de cuisse de poulet désossés, sans peau", "{60 g} de farine + {60 g} de maïzena", "{5 g} de sel fin ({1 c. à café})", "{1 c. à café} de poudre d'ail", "{1 c. à café} de poudre d'oignon", "{#1 gros œuf|gros œufs} battu{|s} (facultatif)", "Huile neutre pour friture"]],
     ["Sauce", ["{15 g} de gingembre frais (env. {2.5 cm})", "{2 gousse|gousses} d'ail", "{2 petit piment oiseau|petits piments oiseau}", "{15 ml} d'huile de sésame grillé ({1 c. à soupe})", "{135 ml} de sauce soja ({9 c. à soupe})", "{70 ml} de vinaigre de riz (env. {4.5 c. à soupe})", "{70 g} de sucre (env. {4.5 c. à soupe})", "{110 ml} d'eau (ou de bouillon de poulet)", "Liaison : {1.5 c. à soupe} de maïzena + {45 ml} d'eau froide"]],
     ["Riz et finition", ["{360 g} de riz jasmin, {720 ml} d'eau, {2 g} de sel", "{3 oignon vert|oignons verts}", "{15-20 g} de graines de sésame grillées"]]
   ],
