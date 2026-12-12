@@ -4,7 +4,11 @@
    (ingrédients, étapes, astuces, notes). Syntaxe détaillée en tête de qte.js :
      {600 g}   {1-2 c. à soupe}   {2 gousse|gousses}   {#5 œuf|œufs}
    Un nombre hors accolades (temps, température, taille) ne change jamais.
-   img: null affiche un cadre "photo à venir". */
+   img: null affiche un cadre "photo à venir".
+   Étape : ["Titre", "Texte", minuteur en secondes (facultatif), ["repère", ...] (facultatif)].
+   Les repères listent sous l'étape les ingrédients qu'elle utilise : un mot sans accent qui ne
+   désigne qu'une ligne d'ingrédient ("1:soja" = chercher dans le groupe 1, en comptant depuis 0 ;
+   "mot={1 orange|oranges} (jus)" = libellé imposé). node outils/test_qte.js vérifie tout. */
 window.RECETTES = [
 {
   id: "boeuf-brocoli", titre: "Bœuf au brocoli",
@@ -23,21 +27,21 @@ window.RECETTES = [
   ],
   etapes: [
     ["Mise en place", [
-      ["Émincer", "Taille la viande en tranches très fines (3 à 4 mm), bien perpendiculairement aux fibres : c'est ce qui la rend tendre, surtout avec la bavette ou la basse-côte."],
-      ["Mariner", "Mélange la viande avec la sauce soja, la maïzena, l'huile neutre et un bon tour de poivre. Laisse reposer au moins 15 min à température ambiante.", 900],
-      ["Sauce", "Dans un bol, fouette le bouillon, la sauce d'huître, la sauce soja, le sucre, l'huile de sésame et la maïzena."],
-      ["Brocoli", "Détache les fleurettes et coupe-les en 2 ou 4 selon leur taille. Pèle le pied et coupe-le en rondelles fines."],
-      ["Aromates", "Hache l'ail et le gingembre. Émince le blanc des oignons verts, coupe le vert en tronçons pour le dressage."]]],
+      ["Émincer", "Taille la viande en tranches très fines (3 à 4 mm), bien perpendiculairement aux fibres : c'est ce qui la rend tendre, surtout avec la bavette ou la basse-côte.", ["bavette"]],
+      ["Mariner", "Mélange la viande avec la sauce soja, la maïzena, l'huile neutre et un bon tour de poivre. Laisse reposer au moins 15 min à température ambiante.", 900, ["0:soja", "0:maizena", "0:huile neutre", "poivre"]],
+      ["Sauce", "Dans un bol, fouette le bouillon, la sauce d'huître, la sauce soja, le sucre, l'huile de sésame et la maïzena.", ["bouillon", "huitre", "1:soja", "sucre", "1:sesame", "1:maizena"]],
+      ["Brocoli", "Détache les fleurettes et coupe-les en 2 ou 4 selon leur taille. Pèle le pied et coupe-le en rondelles fines.", ["brocoli"]],
+      ["Aromates", "Hache l'ail et le gingembre. Émince le blanc des oignons verts, coupe le vert en tronçons pour le dressage.", ["gousse", "gingembre", "oignon vert"]]]],
     ["Brocoli et nouilles", [
-      ["Blanchir", "Porte une grande casserole d'eau à ébullition, sans sel. Plonge le brocoli 4 min, puis sors-le avec une écumoire et égoutte-le bien. Garde l'eau.", 240],
-      ["Nouilles", "Fais cuire les nouilles dans la même eau, selon le temps indiqué sur le paquet. Garde un verre d'eau de cuisson, égoutte et mélange les nouilles avec l'huile de sésame pour qu'elles ne collent pas."]]],
+      ["Blanchir", "Porte une grande casserole d'eau à ébullition, sans sel. Plonge le brocoli 4 min, puis sors-le avec une écumoire et égoutte-le bien. Garde l'eau.", 240, ["brocoli"]],
+      ["Nouilles", "Fais cuire les nouilles dans la même eau, selon le temps indiqué sur le paquet. Garde un verre d'eau de cuisson, égoutte et mélange les nouilles avec l'huile de sésame pour qu'elles ne collent pas.", ["nouilles", "3:huile de sesame"]]]],
     ["Au wok", [
-      ["Saisir le bœuf", "Chauffe le wok à feu vif jusqu'à ce qu'il fume, avec la moitié de l'huile neutre. Saisis la moitié de la viande en une couche : 1 min sans toucher, puis 30 s en remuant. Réserve et recommence avec le reste.", 90],
+      ["Saisir le bœuf", "Chauffe le wok à feu vif jusqu'à ce qu'il fume, avec la moitié de l'huile neutre. Saisis la moitié de la viande en une couche : 1 min sans toucher, puis 30 s en remuant. Réserve et recommence avec le reste.", 90, ["3:huile neutre"]],
       ["Aromates", "Baisse à feu moyen-vif. Fais revenir l'ail, le gingembre et le blanc des oignons verts 30 s, sans les laisser brûler (ajoute un filet d'huile si le wok est sec)."],
       ["Brocoli", "Ajoute le brocoli et fais-le sauter 2 min.", 120],
       ["Sauce", "Remélange la sauce (la maïzena tombe au fond), verse-la et laisse frémir 1 min en remuant, jusqu'à ce qu'elle nappe la cuillère.", 60],
       ["Assembler", "Remets le bœuf et son jus, puis les nouilles. Mélange 1 min sur le feu pour bien les enrober. Si c'est trop épais, détends avec un peu d'eau de cuisson."],
-      ["Servir", "Parsème de graines de sésame et du vert des oignons verts. Sers tout de suite."]]]
+      ["Servir", "Parsème de graines de sésame et du vert des oignons verts. Sers tout de suite.", ["graines"]]]]
   ],
   astuces: [
     "Ce qui change par rapport à la recette d'origine (Jow), d'après les avis : bœuf passé de 400 à 600 g, brocoli de 500 à 700 g, beaucoup plus de sauce pour enrober les nouilles, deux fois moins de maïzena par portion de sauce (elle rendait le plat gluant), eau du brocoli non salée (c'était trop salé), brocoli cuit plus longtemps (4 min + 2 min au wok au lieu de 2 min), huile neutre au lieu d'huile d'olive pour saisir, gingembre et oignons verts en plus.",
@@ -65,17 +69,17 @@ window.RECETTES = [
   ],
   etapes: [
     ["Mise en place", [
-      ["Riz", "Rince le riz, puis mets-le avec l'eau et le sel. Porte à ébullition, couvre et laisse cuire 12 à 15 min à feu doux. Laisse reposer 5 à 10 min hors du feu avant d'égrainer.", 900],
-      ["Aromates", "Hache finement le gingembre et l'ail, émince les piments. Coupe les oignons verts en biseaux et garde-en une poignée pour le dressage."],
-      ["Sauce", "Dans un bol, mélange la sauce soja, le vinaigre de riz, le sucre et l'eau. Dans un autre, délaye la maïzena dans l'eau froide (liaison)."]]],
+      ["Riz", "Rince le riz, puis mets-le avec l'eau et le sel. Porte à ébullition, couvre et laisse cuire 12 à 15 min à feu doux. Laisse reposer 5 à 10 min hors du feu avant d'égrainer.", 900, ["riz jasmin"]],
+      ["Aromates", "Hache finement le gingembre et l'ail, émince les piments. Coupe les oignons verts en biseaux et garde-en une poignée pour le dressage.", ["gingembre", "gousse", "piment", "oignon vert"]],
+      ["Sauce", "Dans un bol, mélange la sauce soja, le vinaigre de riz, le sucre et l'eau. Dans un autre, délaye la maïzena dans l'eau froide (liaison).", ["soja", "vinaigre", "sucre", "bouillon", "liaison"]]]],
     ["Poulet croustillant", [
-      ["Paner", "Coupe le poulet en morceaux réguliers. Mélange farine, maïzena, sel, poudre d'ail et poudre d'oignon. Passe le poulet dans l'œuf battu si tu en mets, puis dans la panure. Secoue l'excédent."],
-      ["Friture 1", "Fais frire à 180-190 °C pendant 3 à 4 min, par petites quantités, jusqu'à ce que le poulet soit cuit et légèrement doré. Égoutte.", 210],
+      ["Paner", "Coupe le poulet en morceaux réguliers. Mélange farine, maïzena, sel, poudre d'ail et poudre d'oignon. Passe le poulet dans l'œuf battu si tu en mets, puis dans la panure. Secoue l'excédent.", ["hauts de cuisse", "farine", "sel fin", "poudre d'ail", "poudre d'oignon", "oeuf"]],
+      ["Friture 1", "Fais frire à 180-190 °C pendant 3 à 4 min, par petites quantités, jusqu'à ce que le poulet soit cuit et légèrement doré. Égoutte.", 210, ["friture"]],
       ["Friture 2", "Monte l'huile à 200 °C et replonge le poulet 1 à 2 min, jusqu'à ce qu'il soit bien doré et très croustillant. Égoutte.", 90]]],
     ["Sauce et enrobage", [
-      ["Wok", "Chauffe le wok à feu moyen-vif avec l'huile de sésame. Fais revenir gingembre, ail et piments 30 à 40 s."],
+      ["Wok", "Chauffe le wok à feu moyen-vif avec l'huile de sésame. Fais revenir gingembre, ail et piments 30 à 40 s.", ["huile de sesame"]],
       ["Sauce", "Verse le mélange soja/vinaigre/sucre/eau et porte à frémissement. Remélange la liaison, ajoute-la en remuant et laisse épaissir 1 à 2 min, jusqu'à une consistance sirupeuse."],
-      ["Enrobage", "Ajoute le poulet frit et enrobe-le bien. Incorpore la plupart des oignons verts et des graines de sésame."],
+      ["Enrobage", "Ajoute le poulet frit et enrobe-le bien. Incorpore la plupart des oignons verts et des graines de sésame.", ["graines"]],
       ["Dressage", "Sers tout de suite sur le riz, avec le reste d'oignons verts et de sésame."]]]
   ],
   astuces: ["Double friture : la première cuit le poulet, la seconde le rend croustillant. Tu peux faire la première quelques heures avant (au frigo) et la seconde au moment de servir.", "Petites quantités : trop de poulet d'un coup fait chuter la température de l'huile et la panure boit le gras.", "Sauce trop épaisse : détends-la avec un petit trait d'eau.", "Au dernier moment : enrobe juste avant de servir, sinon la panure ramollit.", "Piquant : 2 piments pour 4 parts, c'est modérément relevé. Un seul pour une version douce."],
@@ -97,15 +101,15 @@ window.RECETTES = [
   ],
   etapes: [
     ["La marinade", [
-      ["Mariner les crevettes", "Mélange les crevettes avec le jus de citron, l'ail, le paprika fumé, le cumin, l'huile et le sel. Couvre et laisse reposer au frais : 15 à 20 min si crevettes crues, 5 à 10 min maximum si déjà cuites (l'acidité les rend caoutchouteuses au-delà).", 900]]],
+      ["Mariner les crevettes", "Mélange les crevettes avec le jus de citron, l'ail, le paprika fumé, le cumin, l'huile et le sel. Couvre et laisse reposer au frais : 15 à 20 min si crevettes crues, 5 à 10 min maximum si déjà cuites (l'acidité les rend caoutchouteuses au-delà).", 900, ["crevettes", "0:citron={2 citron vert|citrons verts} (jus)", "0:gousse", "paprika", "cumin", "olive", "0:de sel"]]]],
     ["La sauce et les garnitures", [
-      ["Préparer la sauce crémeuse", "Mélange la crème fraîche, le jus de citron vert et la mayonnaise dans un bol. Sale légèrement et réserve au frais."],
-      ["Préparer le chou", "Émince finement le chou rouge (ou l'oignon rouge selon disponibilité). Réserve."]]],
+      ["Préparer la sauce crémeuse", "Mélange la crème fraîche, le jus de citron vert et la mayonnaise dans un bol. Sale légèrement et réserve au frais.", ["creme", "1:citron={1 citron vert|citrons verts} (jus)", "mayonnaise"]],
+      ["Préparer le chou", "Émince finement le chou rouge (ou l'oignon rouge selon disponibilité). Réserve.", ["chou"]]]],
     ["La cuisson", [
       ["Cuire ou réchauffer les crevettes", "Chauffe une poêle bien chaude avec un filet d'huile, feu vif. Crevettes crues : cuis 1 à 2 min de chaque côté jusqu'à ce qu'elles soient roses et cuites à cœur. Crevettes déjà cuites : 30 à 45 secondes par côté seulement, juste pour réchauffer et légèrement caraméliser, sans plus."],
-      ["Flamber", "Retire la poêle du feu. Verse la tequila ou le mezcal, remets sur le feu et incline légèrement la poêle pour enflammer (ou utilise un briquet long). Laisse les flammes s'éteindre naturellement, 10 à 15 secondes. Éloigne hotte, rideaux et cheveux ; ne flambe jamais sous une hotte allumée."],
-      ["Chauffer les tortillas", "Passe les tortillas 20 à 30 secondes de chaque côté dans une poêle sèche bien chaude, ou directement sur une flamme."],
-      ["Dresser", "Garnis chaque tortilla d'une cuillère de guacamole, puis de chou et de crevettes. Arrose généreusement de sauce crémeuse. Ajoute la coriandre par-dessus."]]]
+      ["Flamber", "Retire la poêle du feu. Verse la tequila ou le mezcal, remets sur le feu et incline légèrement la poêle pour enflammer (ou utilise un briquet long). Laisse les flammes s'éteindre naturellement, 10 à 15 secondes. Éloigne hotte, rideaux et cheveux ; ne flambe jamais sous une hotte allumée.", ["tequila"]],
+      ["Chauffer les tortillas", "Passe les tortillas 20 à 30 secondes de chaque côté dans une poêle sèche bien chaude, ou directement sur une flamme.", ["tortilla"]],
+      ["Dresser", "Garnis chaque tortilla d'une cuillère de guacamole, puis de chou et de crevettes. Arrose généreusement de sauce crémeuse. Ajoute la coriandre par-dessus.", ["guacamole", "coriandre"]]]]
   ],
   astuces: ["Marinade : temps différent selon crevettes crues (15-20 min) ou déjà cuites (5-10 min max).", "Crevettes déjà cuites : ne jamais les recuire comme des crevettes crues, juste les réchauffer 30 à 45 sec par côté.", "Le mezcal apporte une note fumée qui se marie bien avec le paprika ; la tequila blanco reste plus neutre.", "Chou rouge et oignon rouge sont interchangeables selon ce qu'il y a sous la main."],
   avec: ["guacamole", "tortillas", "tacos-arrachera"]
@@ -125,17 +129,17 @@ window.RECETTES = [
   ],
   etapes: [
     ["La marinade", [
-      ["Préparer la marinade", "Mélange l'ail, le jus d'orange, le jus de citron vert, le cumin, l'origan, l'huile d'olive, le sel et le poivre dans un plat."],
-      ["Mariner la viande", "Plonge la bavette dans la marinade, enrobe bien des deux côtés. Couvre et laisse reposer au frais 1h30 minimum, 4h maximum (au-delà, l'acidité commence à cuire la viande et la texture devient pâteuse).", 5400]]],
+      ["Préparer la marinade", "Mélange l'ail, le jus d'orange, le jus de citron vert, le cumin, l'origan, l'huile d'olive, le sel et le poivre dans un plat.", ["gousse", "orange={1 orange|oranges} (jus)", "0:citron={1 citron vert|citrons verts} (jus)", "cumin", "origan", "olive", "0:de sel"]],
+      ["Mariner la viande", "Plonge la bavette dans la marinade, enrobe bien des deux côtés. Couvre et laisse reposer au frais 1h30 minimum, 4h maximum (au-delà, l'acidité commence à cuire la viande et la texture devient pâteuse).", 5400, ["bavette"]]]],
     ["La sauce et le dressage", [
-      ["Préparer la sauce crémeuse", "Mélange la crème fraîche, le jus de citron vert et la mayonnaise dans un bol. Sale légèrement et réserve au frais."],
+      ["Préparer la sauce crémeuse", "Mélange la crème fraîche, le jus de citron vert et la mayonnaise dans un bol. Sale légèrement et réserve au frais.", ["creme", "1:citron={1 citron vert|citrons verts} (jus)", "mayonnaise"]],
       ["Sortir la viande", "Sors la bavette du frigo 20 à 30 min avant cuisson pour qu'elle revienne à température ambiante.", 1500]]],
     ["La cuisson", [
       ["Griller la viande", "Chauffe une poêle en fonte ou un grill à feu très vif, jusqu'à ce qu'il fume légèrement. Saisis la bavette 2 à 3 min de chaque côté pour une cuisson saignante à point.", 150],
       ["Laisser reposer", "Sors la viande de la poêle, couvre de papier alu et laisse reposer 5 min avant de trancher.", 300],
       ["Trancher", "Coupe la bavette en fines lamelles, toujours perpendiculairement aux fibres de la viande (essentiel pour la tendreté), puis en lanières pour le taco."],
-      ["Chauffer les tortillas", "Passe les tortillas 20 à 30 secondes de chaque côté dans une poêle sèche bien chaude, ou directement sur une flamme."],
-      ["Dresser", "Garnis chaque tortilla d'une cuillère de guacamole, puis de viande. Arrose de sauce crémeuse, parsème d'oignon et de coriandre. Ajoute les radis si désiré. Sers avec les citrons verts pour arroser au moment de manger."]]]
+      ["Chauffer les tortillas", "Passe les tortillas 20 à 30 secondes de chaque côté dans une poêle sèche bien chaude, ou directement sur une flamme.", ["tortilla"]],
+      ["Dresser", "Garnis chaque tortilla d'une cuillère de guacamole, puis de viande. Arrose de sauce crémeuse, parsème d'oignon et de coriandre. Ajoute les radis si désiré. Sers avec les citrons verts pour arroser au moment de manger.", ["guacamole", "oignon blanc", "coriandre", "radis", "quartiers"]]]]
   ],
   astuces: ["La sauce crémeuse est la même que celle des tacos camarón, elle fonctionne tout aussi bien sur la bavette.", "Le guacamole se prépare peu avant le service pour éviter qu'il ne brunisse (voir fiche dédiée).", "Trancher perpendiculairement aux fibres est le geste le plus important pour la tendreté de la bavette.", "Marinade trop longue (au-delà de 4h) : l'acidité du citron et de l'orange rend la texture pâteuse."],
   avec: ["guacamole", "tortillas", "tacos-camaron"]
@@ -153,10 +157,10 @@ window.RECETTES = [
   ],
   etapes: [
     ["", [
-      ["Préparer les avocats", "Coupe les avocats en deux, retire les noyaux (garde-en un), récupère la chair à la cuillère dans un saladier."],
+      ["Préparer les avocats", "Coupe les avocats en deux, retire les noyaux (garde-en un), récupère la chair à la cuillère dans un saladier.", ["avocat"]],
       ["Écraser", "Écrase grossièrement les avocats à la fourchette, en gardant un peu de texture (évite une purée trop lisse)."],
-      ["Assembler", "Ajoute le jus de citron, l'oignon rouge, la tomate, la coriandre, l'ail et le piment. Mélange délicatement."],
-      ["Assaisonner", "Assaisonne avec le sel et le poivre. Goûte et ajuste (sel, citron, piment selon le goût)."]]]
+      ["Assembler", "Ajoute le jus de citron, l'oignon rouge, la tomate, la coriandre, l'ail et le piment. Mélange délicatement.", ["citron={1 citron vert|citrons verts} (jus)", "oignon", "tomate", "coriandre", "gousse", "piment"]],
+      ["Assaisonner", "Assaisonne avec le sel et le poivre. Goûte et ajuste (sel, citron, piment selon le goût).", ["de sel"]]]]
   ],
   astuces: ["À préparer peu avant le service pour éviter l'oxydation.", "Pour patienter : filme au contact directement sur la surface (le film doit toucher le guacamole, pas d'air) et garde un noyau dedans, ça limite le brunissement.", "Goûte et ajuste le sel et le citron en dernier, selon le goût."],
   avec: ["tacos-arrachera", "tacos-camaron"]
@@ -174,7 +178,7 @@ window.RECETTES = [
   ],
   etapes: [
     ["", [
-      ["Mélanger la pâte", "Dans un saladier, mélange la masa harina et le sel. Ajoute l'eau petit à petit en mélangeant à la main ou à la cuillère."],
+      ["Mélanger la pâte", "Dans un saladier, mélange la masa harina et le sel. Ajoute l'eau petit à petit en mélangeant à la main ou à la cuillère.", ["masa", "eau", "sel"]],
       ["Pétrir", "Pétris 1 à 2 min jusqu'à obtenir une pâte souple, non collante, qui se tient comme de la pâte à modeler. Si trop sèche, ajoute un peu d'eau ; si trop collante, un peu de masa harina."],
       ["Laisser reposer", "Couvre la pâte d'un torchon humide ou de film plastique et laisse reposer 15 min, cela facilite l'étape suivante.", 900],
       ["Diviser en boules", "Divise la pâte en {#12 boule égale|boules égales} (environ la taille d'une balle de golf). Garde sous un torchon humide pendant le façonnage pour éviter qu'elles ne sèchent."],
@@ -198,12 +202,12 @@ window.RECETTES = [
   ],
   etapes: [
     ["", [
-      ["Préparer les ingrédients", "Hache finement l'oignon, l'ail et les oignons verts. Râpe le gingembre. Coupe la tomate en morceaux, le poivron et la courgette en bâtonnets ou demi-lunes d'environ 1 cm. Hache la coriandre. Ouvre la boîte de lait de coco sans l'avoir secouée."],
-      ["Frire la pâte dans la crème de coco", "Dans une casserole, chauffe {1 cuillère à soupe|cuillères à soupe} d'huile et fais dorer les oignons verts, le gingembre et l'ail 1 minute. Ajoute la partie épaisse du dessus de la boîte de lait de coco et la pâte de curry vert. Fais revenir 2 à 3 minutes en remuant, jusqu'à ce que l'huile ressorte.", 150],
-      ["Préparer la sauce", "Verse le reste du lait de coco. Ajoute la citronnelle (sans la décongeler), le zeste de combava et le sucre. Laisse mijoter doucement 10 minutes. Mets la sauce de côté.", 600],
-      ["Cuire les légumes, puis les crevettes", "Dans une grande poêle, chauffe {2 cuillère à soupe|cuillères à soupe} d'huile. Fais revenir l'oignon et le poivron 3 à 4 minutes. Ajoute la courgette et cuis 2 minutes. Ajoute les crevettes jusqu'à ce qu'elles rosissent (2 à 3 minutes), puis la tomate. Mélange."],
-      ["Assembler et assaisonner", "Verse la sauce dans la poêle et laisse mijoter 5 minutes à feu doux : la courgette doit rester légèrement croquante. Ajoute {1 cuillère à soupe|cuillères à soupe} de nuoc-mam, goûte, puis rajoutes-en si besoin. Poivre. Hors du feu, ajoute le jus du citron vert.", 300],
-      ["Servir", "Sers bien chaud avec le basilic thaï ou la coriandre fraîche, et du riz basmati."]]]
+      ["Préparer les ingrédients", "Hache finement l'oignon, l'ail et les oignons verts. Râpe le gingembre. Coupe la tomate en morceaux, le poivron et la courgette en bâtonnets ou demi-lunes d'environ 1 cm. Hache la coriandre. Ouvre la boîte de lait de coco sans l'avoir secouée.", ["oignon|", "gousse", "oignon vert", "gingembre", "tomate", "poivron", "courgette", "basilic"]],
+      ["Frire la pâte dans la crème de coco", "Dans une casserole, chauffe {1 cuillère à soupe|cuillères à soupe} d'huile et fais dorer les oignons verts, le gingembre et l'ail 1 minute. Ajoute la partie épaisse du dessus de la boîte de lait de coco et la pâte de curry vert. Fais revenir 2 à 3 minutes en remuant, jusqu'à ce que l'huile ressorte.", 150, ["pate de curry", "lait de coco"]],
+      ["Préparer la sauce", "Verse le reste du lait de coco. Ajoute la citronnelle (sans la décongeler), le zeste de combava et le sucre. Laisse mijoter doucement 10 minutes. Mets la sauce de côté.", 600, ["citronnelle", "combava", "sucre"]],
+      ["Cuire les légumes, puis les crevettes", "Dans une grande poêle, chauffe {2 cuillère à soupe|cuillères à soupe} d'huile. Fais revenir l'oignon et le poivron 3 à 4 minutes. Ajoute la courgette et cuis 2 minutes. Ajoute les crevettes jusqu'à ce qu'elles rosissent (2 à 3 minutes), puis la tomate. Mélange.", ["crevettes"]],
+      ["Assembler et assaisonner", "Verse la sauce dans la poêle et laisse mijoter 5 minutes à feu doux : la courgette doit rester légèrement croquante. Ajoute {1 cuillère à soupe|cuillères à soupe} de nuoc-mam, goûte, puis rajoutes-en si besoin. Poivre. Hors du feu, ajoute le jus du citron vert.", 300, ["citron vert"]],
+      ["Servir", "Sers bien chaud avec le basilic thaï ou la coriandre fraîche, et du riz basmati.", ["riz"]]]]
   ],
   astuces: ["Le nuoc-mam remplace le sel : ajoute-le petit à petit en goûtant.", "Ne secoue pas la boîte de lait de coco, la crème épaisse doit rester au-dessus.", "Si la sauce est trop liquide, laisse réduire 2 à 3 minutes à découvert."],
   source: "Inspirée de la recette d'ileauxepices.com, adaptée avec poivron, courgette et assaisonnement thaï.",
@@ -224,12 +228,12 @@ window.RECETTES = [
   ],
   etapes: [
     ["", [
-      ["Crevettes", "Retire la queue (et la tête ou la carapace s'il y en a) en gardant les queues, enlève la veine noire. Coupe peu : petites crevettes entières, grosses gambas en 2 ou 3 morceaux. Sèche-les bien au papier absorbant. Possible jusqu'à 30 min avant, couvert au frigo."],
-      ["Pâtes", "Porte une grande casserole d'eau à ébullition, sale bien (environ 10 g par litre), puis cuis les linguine selon le temps indiqué sur le paquet, en remuant de temps en temps. Lance le beurre aux queues quand il reste environ 10 min."],
-      ["Mascarpone citronné", "Dans un grand saladier, mélange {130 g} de mascarpone avec le jus du citron et les 2/3 du zeste, une pincée de sel et du poivre. Détends avec {2 c. à soupe} d'eau de cuisson pour obtenir une crème lisse."]]],
+      ["Crevettes", "Retire la queue (et la tête ou la carapace s'il y en a) en gardant les queues, enlève la veine noire. Coupe peu : petites crevettes entières, grosses gambas en 2 ou 3 morceaux. Sèche-les bien au papier absorbant. Possible jusqu'à 30 min avant, couvert au frigo.", ["crevettes crues"]],
+      ["Pâtes", "Porte une grande casserole d'eau à ébullition, sale bien (environ 10 g par litre), puis cuis les linguine selon le temps indiqué sur le paquet, en remuant de temps en temps. Lance le beurre aux queues quand il reste environ 10 min.", ["linguine"]],
+      ["Mascarpone citronné", "Dans un grand saladier, mélange {130 g} de mascarpone avec le jus du citron et les 2/3 du zeste, une pincée de sel et du poivre. Détends avec {2 c. à soupe} d'eau de cuisson pour obtenir une crème lisse.", ["citron={1.5 gros citron jaune|gros citrons jaunes} (jus et zeste)"]]]],
     ["Sauce et assemblage", [
       ["Saisir les crevettes", "Dans une sauteuse à feu vif (10-11 sur 14, sans boost), fais chauffer {20 g} de beurre avec un filet d'huile. Fais revenir les queues 2 à 3 min en les écrasant à la spatule, puis sors-les à l'écumoire. Ajoute les crevettes sans les tasser, sale et poivre bien, et cuis 1 min 30 à 2 min sans y toucher la première minute : retire-les dans une assiette dès qu'elles sont roses et presque opaques, le cœur encore un peu translucide."],
-      ["Sauce", "Baisse à feu moyen (6-7), ajoute les {20 g} de beurre restants et l'échalote, laisse-la colorer. Verse le vin blanc, gratte les sucs au fond et laisse réduire de moitié (environ 2 min). Baisse le feu, ajoute les {110 g} de mascarpone restants, puis remets les crevettes 30 s, juste pour les réchauffer. Coupe le feu, sale, goûte, poivre et ajoute le persil haché."],
+      ["Sauce", "Baisse à feu moyen (6-7), ajoute les {20 g} de beurre restants et l'échalote, laisse-la colorer. Verse le vin blanc, gratte les sucs au fond et laisse réduire de moitié (environ 2 min). Baisse le feu, ajoute les {110 g} de mascarpone restants, puis remets les crevettes 30 s, juste pour les réchauffer. Coupe le feu, sale, goûte, poivre et ajoute le persil haché.", ["echalote", "vin blanc", "persil"]],
       ["Assembler", "Égoutte les pâtes en gardant une tasse d'eau de cuisson. Verse-les aussitôt dans le saladier et mélange vivement en ajoutant l'eau petit à petit, jusqu'à ce que les pâtes soient nappées et brillantes. Ajoute les crevettes et leur sauce, le reste du zeste, goûte et ajuste le sel si besoin. Sers tout de suite bien chaud."]]]
   ],
   astuces: ["Pâtes et crevettes se cuisent au dernier moment, juste avant de servir.", "Crevettes saisies seules puis réservées : elles dorent et restent tendres au lieu de devenir caoutchouteuses.", "Le mascarpone est très doux et absorbe le sel : sale à chaque étape (eau, crème citronnée, crevettes, sauce) et goûte avant de servir.", "Agrumes : orange, clémentine ou pomelo rose, à la place du citron ou en mélange.", "Version de fête : homard ou langoustines à la place des crevettes."],
@@ -251,16 +255,16 @@ window.RECETTES = [
   ],
   etapes: [
     ["Le ragù", [
-      ["Préparer", "Préchauffe le four à 180 °C en chaleur tournante. Hache finement l'oignon, les carottes et le céleri. Coupe la pancetta en petits morceaux avec des ciseaux."],
-      ["Saisir les viandes (15 min)", "Dans une grande cocotte, fais revenir la pancetta à sec 4 min, elle rend sa graisse. Ajoute le bœuf et la chair à saucisse en plusieurs fois pour bien les colorer, puis réserve."],
+      ["Préparer", "Préchauffe le four à 180 °C en chaleur tournante. Hache finement l'oignon, les carottes et le céleri. Coupe la pancetta en petits morceaux avec des ciseaux.", ["0:oignon", "carotte", "celeri", "pancetta"]],
+      ["Saisir les viandes (15 min)", "Dans une grande cocotte, fais revenir la pancetta à sec 4 min, elle rend sa graisse. Ajoute le bœuf et la chair à saucisse en plusieurs fois pour bien les colorer, puis réserve.", ["boeuf hache", "chair a saucisse"]],
       ["Faire fondre les légumes (8 min)", "Dans la graisse de la cocotte (retires-en une partie s'il y en a beaucoup), fais revenir doucement oignon, carottes et céleri jusqu'à ce qu'ils soient fondants. Pas de sel.", 480],
-      ["Déglacer (6 min)", "Remets les viandes, ajoute le concentré de tomate et mélange 2 min. Verse le vin et laisse-le réduire presque à sec."],
-      ["Mijoter (30 min)", "Ajoute la sauce tomate, {20 cl} de lait, le laurier, la croûte de parmesan et le chocolat. Poivre. Mijote sans couvercle, à feu moyen-doux, en remuant régulièrement.", 1800],
+      ["Déglacer (6 min)", "Remets les viandes, ajoute le concentré de tomate et mélange 2 min. Verse le vin et laisse-le réduire presque à sec.", ["concentre", "vin rouge"]],
+      ["Mijoter (30 min)", "Ajoute la sauce tomate, {20 cl} de lait, le laurier, la croûte de parmesan et le chocolat. Poivre. Mijote sans couvercle, à feu moyen-doux, en remuant régulièrement.", 1800, ["sauce tomate", "laurier", "croute", "chocolat"]],
       ["Finaliser", "Retire le laurier et la croûte. Goûte et sale seulement si nécessaire. Si le ragù est trop liquide, laisse-le 5 à 10 min de plus à feu vif en remuant."]]],
     ["La béchamel (pendant le mijotage)", [
-      ["Béchamel (10 min)", "Fais fondre le beurre, ajoute la farine et mélange 1 min. Verse les {70 cl} de lait petit à petit en fouettant, jusqu'à épaississement. Ajoute la muscade, le poivre et {30 g} de parmesan."]]],
+      ["Béchamel (10 min)", "Fais fondre le beurre, ajoute la farine et mélange 1 min. Verse les {70 cl} de lait petit à petit en fouettant, jusqu'à épaississement. Ajoute la muscade, le poivre et {30 g} de parmesan.", ["1:beurre", "1:farine", "muscade"]]]],
     ["Montage et cuisson", [
-      ["Monter", "Dans un grand plat à gratin, étale une fine couche de ragù, puis une couche de lasagnes, du ragù, de la béchamel et un peu de parmesan. Répète jusqu'à épuisement, en finissant par des pâtes entièrement recouvertes de béchamel et le reste du parmesan."],
+      ["Monter", "Dans un grand plat à gratin, étale une fine couche de ragù, puis une couche de lasagnes, du ragù, de la béchamel et un peu de parmesan. Répète jusqu'à épuisement, en finissant par des pâtes entièrement recouvertes de béchamel et le reste du parmesan.", ["feuilles de lasagnes", "2:parmesan"]],
       ["Enfourner (35 min)", "Verse délicatement {20 cl} de lait directement dans le plat, sur le côté. Cuis à 180 °C en chaleur tournante.", 2100],
       ["Laisser reposer (15 min)", "Laisse reposer avant de couper et servir.", 900]]]
   ],
@@ -282,11 +286,11 @@ window.RECETTES = [
   ],
   etapes: [
     ["La pâte", [
-      ["Préparer la pâte", "Mets la farine tamisée en puits dans un saladier. Ajoute l'eau petit à petit et mélange pour obtenir une pâte pas trop fluide."],
-      ["Préparer la morue", "Retire la peau et les arêtes, puis émiette la chair."],
-      ["Assembler", "Ajoute la morue dans la pâte avec le thym, l'ail écrasé, la ciboulette ciselée et le piment. Mélange jusqu'à obtenir une pâte relativement lisse. Poivre, et goûte avant de saler."]]],
+      ["Préparer la pâte", "Mets la farine tamisée en puits dans un saladier. Ajoute l'eau petit à petit et mélange pour obtenir une pâte pas trop fluide.", ["farine", "eau"]],
+      ["Préparer la morue", "Retire la peau et les arêtes, puis émiette la chair.", ["morue"]],
+      ["Assembler", "Ajoute la morue dans la pâte avec le thym, l'ail écrasé, la ciboulette ciselée et le piment. Mélange jusqu'à obtenir une pâte relativement lisse. Poivre, et goûte avant de saler.", ["thym", "gousse", "ciboulette", "piment"]]]],
     ["La friture", [
-      ["Chauffer l'huile (10 min)", "Préchauffe la friteuse à 180 °C.", 600],
+      ["Chauffer l'huile (10 min)", "Préchauffe la friteuse à 180 °C.", 600, ["huile de friture"]],
       ["Former les boules", "Avec une première cuillère à soupe, prélève une cuillerée de pâte. Avec la seconde, arrondis-la en boule et fais-la tomber directement dans l'huile chaude, au ras de la surface pour éviter les projections. Trempe les cuillères dans l'huile de temps en temps pour que la pâte ne colle pas."],
       ["Frire (3 à 4 min par fournée)", "Cuis par 5 ou 6 à la fois, sans surcharger la friteuse. Retourne-les à mi-cuisson : ils sont prêts quand ils sont dorés des deux côtés.", 210],
       ["Égoutter et servir", "Retire-les de la friture et égoutte-les sur du papier absorbant blanc. Sers chaud."]]]
@@ -309,13 +313,13 @@ window.RECETTES = [
   etapes: [
     ["Préparation", [
       ["Préchauffer", "Préchauffe le four à 180 °C. Utilise un plat de 30 × 20 cm."],
-      ["Précuire les pommes de terre (10 à 14 min)", "Cuis les pommes de terre dans l'eau, départ à froid, jusqu'à ce qu'elles soient tendres mais fermes : un couteau doit rentrer facilement sans qu'elles s'écrasent. Égoutte.", 720],
-      ["Dorer les lardons (8 à 10 min)", "Cuis les lardons dans une poêle froide à feu moyen jusqu'à ce qu'ils soient dorés. Retire l'excédent de gras si nécessaire (garde {2-3 c. à soupe}).", 540],
-      ["Faire fondre les oignons (6 à 8 min)", "Ajoute les oignons et cuis jusqu'à ce qu'ils soient fondants. Ajoute le beurre à l'ail (optionnel) dans la dernière minute, pour que l'ail ne brûle pas.", 420],
-      ["Déglacer (1 à 2 min)", "Déglace au vin blanc, gratte le fond et laisse réduire. Poivre.", 90]]],
+      ["Précuire les pommes de terre (10 à 14 min)", "Cuis les pommes de terre dans l'eau, départ à froid, jusqu'à ce qu'elles soient tendres mais fermes : un couteau doit rentrer facilement sans qu'elles s'écrasent. Égoutte.", 720, ["pommes de terre"]],
+      ["Dorer les lardons (8 à 10 min)", "Cuis les lardons dans une poêle froide à feu moyen jusqu'à ce qu'ils soient dorés. Retire l'excédent de gras si nécessaire (garde {2-3 c. à soupe}).", 540, ["lardons"]],
+      ["Faire fondre les oignons (6 à 8 min)", "Ajoute les oignons et cuis jusqu'à ce qu'ils soient fondants. Ajoute le beurre à l'ail (optionnel) dans la dernière minute, pour que l'ail ne brûle pas.", 420, ["oignon", "beurre"]],
+      ["Déglacer (1 à 2 min)", "Déglace au vin blanc, gratte le fond et laisse réduire. Poivre.", 90, ["vin blanc"]]]],
     ["Montage et cuisson", [
-      ["Monter", "Mélange les pommes de terre et les lardons aux oignons dans le plat. Ajoute la crème (optionnel)."],
-      ["Ajouter le Reblochon", "Coupe le Reblochon en deux dans l'épaisseur et dépose-le sur le dessus, croûte vers le haut."],
+      ["Monter", "Mélange les pommes de terre et les lardons aux oignons dans le plat. Ajoute la crème (optionnel).", ["creme"]],
+      ["Ajouter le Reblochon", "Coupe le Reblochon en deux dans l'épaisseur et dépose-le sur le dessus, croûte vers le haut.", ["reblochon"]],
       ["Enfourner (25 à 35 min)", "Cuis jusqu'à ce que ce soit bouillonnant et bien fondu.", 1800],
       ["Gratiner (1 à 2 min, optionnel)", "Passe sous le gril pour dorer le dessus, en surveillant de près.", 90],
       ["Laisser reposer (8 à 10 min)", "Laisse reposer avant de servir : le fromage se raffermit et les parts se coupent proprement.", 540]]]

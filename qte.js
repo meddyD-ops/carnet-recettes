@@ -63,5 +63,27 @@
       return wrap(num, word);
     });
   }
-  root.QTE = { render };
+  /* Ingrédients d'une étape : 4e élément facultatif de l'étape, ex. ["bavette", "1:soja"].
+     Chaque repère est un mot qui doit se trouver dans une seule ligne d'ingrédient
+     (sans accent ni majuscule ; "1:" limite la recherche au groupe n° 1, en comptant depuis 0).
+     "mot=texte" remplace le libellé affiché. Renvoie { items: [libellés bruts], err: [...] }. */
+  const nrm = s => String(s).toLowerCase().replace(/œ/g, "oe").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  function court(line) {
+    const t = line.replace(/\s*\([^()]*\)/g, "");
+    const parts = t.split(/\s*[,:]\s+/), q = parts.filter(x => /\{#?\d/.test(x));
+    return (q.length ? q : parts.slice(0, 1)).join(", ").trim();
+  }
+  function liens(r, refs) {
+    const items = [], err = [];
+    for (const ref of refs || []) {
+      let [key, lab] = ref.split("="), g = null;
+      const m = key.match(/^(\d+):(.*)$/); if (m) { g = +m[1]; key = m[2]; }
+      const hits = [];
+      r.ingr.forEach((gr, gi) => { if (g == null || g === gi) gr[1].forEach(l => { if (nrm(l).includes(nrm(key))) hits.push(l); }); });
+      if (hits.length !== 1) { err.push(ref + " : " + hits.length + " ligne(s) trouvée(s)"); continue; }
+      items.push(lab != null ? lab : court(hits[0]));
+    }
+    return { items, err };
+  }
+  root.QTE = { render, liens };
 })(typeof window !== "undefined" ? window : globalThis);

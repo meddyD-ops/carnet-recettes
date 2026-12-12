@@ -132,6 +132,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 .stp li::before{content:counter(s);position:absolute;left:0;top:0;width:40px;height:40px;border-radius:14px;background:var(--sf2);display:grid;place-items:center;font:700 16px Unbounded,sans-serif}
 .stp li.ok{opacity:.45}
 .qv{font-weight:700;color:var(--limeink)}
+.si{display:flex;gap:7px;margin:8px 0 0!important;font-size:14px!important;line-height:1.5;color:var(--mu)}
+.si>i{font-size:15px;margin-top:2px;color:var(--limeink)}
+.si .it{display:inline-block}.si .dt{margin:0 7px;opacity:.6}
 #cook .qv{color:var(--lime)}
 .stp li.ok::before{content:"✓";background:var(--lime);color:var(--onl)}
 .stp h3{font:700 16px Manrope,sans-serif;margin:0 0 4px}
@@ -173,6 +176,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .cb .n{font:700 clamp(56px,16vw,96px)/1 Unbounded,sans-serif;color:#313131;margin:6px 0 4px}
 .cb h2{font-size:clamp(24px,6.5vw,36px);margin-bottom:16px}
 .cb p{font-size:clamp(19px,5vw,24px);line-height:1.5;margin:0;max-width:34ch}
+.cb .ci{list-style:none;margin:20px 0 0;padding:12px 16px;border:1px solid #2E2E2E;border-radius:16px;font-size:16px;color:#BDBDBD;max-width:34ch}
+.cb .ci li{padding:3px 0}
 .cb .tbtn{height:48px;font-size:16px;margin-top:22px;align-self:flex-start}
 .cf{display:flex;gap:10px}
 .cf button{height:64px;border-radius:20px;border:0;font-size:17px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px}
@@ -273,7 +278,7 @@ function fiche(r) {
       </aside>
       <section class="sec"><h2>Préparation</h2>
         ${r.avant ? `<div class="avant"><b>Avant de commencer.</b> <span ${bx(r.avant, "s")}></span></div>` : ""}
-        ${r.etapes.map(g => `${g[0] ? `<div class="grp">${g[0]}</div>` : ""}<ol class="stp">${g[1].map(s => `<li><h3>${s[0]}</h3><p ${bx(s[1], "s")}></p>${s[2] ? `<button class="tbtn" data-t="${s[2]}" data-l="${s[0]}"><i class="ti ti-alarm"></i>Minuteur ${dur(s[2])}</button>` : ""}</li>`).join("")}</ol>`).join("")}
+        ${r.etapes.map(g => `${g[0] ? `<div class="grp">${g[0]}</div>` : ""}<ol class="stp">${g[1].map(s => { const t = tmS(s), li = Q.liens(r, refS(s)).items; return `<li><h3>${s[0]}</h3><p ${bx(s[1], "s")}></p>${li.length ? `<p class="si"><i class="ti ti-basket" aria-hidden="true"></i><span>${li.map(x => `<span class="it" ${bx(x, "s")}></span>`).join(`<span class="dt">·</span>`)}</span></p>` : ""}${t ? `<button class="tbtn" data-t="${t}" data-l="${s[0]}"><i class="ti ti-alarm"></i>Minuteur ${dur(t)}</button>` : ""}</li>`; }).join("")}</ol>`).join("")}
         ${r.astuces.length ? `<div class="tips"><h2>Bon à savoir</h2><ul>${r.astuces.map(a => `<li ${bx(a, "s")}></li>`).join("")}</ul></div>` : ""}
         ${r.source ? `<p class="src">${r.source}</p>` : ""}
         ${avec.length ? `<h2 style="margin-top:30px">Va avec</h2><div class="avec">${avec.map(id => `<a class="mini" href="#${id}"><div class="im">${by[id].img ? `<img src="${by[id].img}" alt="" loading="lazy">` : ph(" ")}</div><b>${by[id].titre}</b></a>`).join("")}</div>` : ""}
@@ -296,6 +301,9 @@ function refresh() {
   if ($("#cS").classList.contains("on")) sheet();
   if ($("#cook").style.display === "flex") showStep();
 }
+/* étape : [titre, texte, minuteur en s (facultatif), ingrédients de l'étape (facultatif)] */
+const tmS = s => s.slice(2).find(v => typeof v === "number") || 0;
+const refS = s => s.slice(2).find(Array.isArray) || [];
 function dur(s) { const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), r = s % 60; return [h ? h + " h" : "", m ? m + " min" : "", r ? r + " s" : ""].filter(Boolean).join(" "); }
 $("#fiche").addEventListener("click", e => {
   const t = e.target.closest(".tbtn"); if (t) { e.stopPropagation(); return startT(+t.dataset.t, t.dataset.l); }
@@ -339,8 +347,8 @@ async function openCook() {
 }
 function closeCook() { $("#cook").style.display = "none"; $("#cS").classList.remove("on"); document.body.style.overflow = ""; try { wl && wl.release(); } catch (e) {} wl = null; }
 function showStep() {
-  const { g, s } = steps[ci];
-  $("#cB").innerHTML = `${g ? `<div class="g">${g}</div>` : ""}<div class="n">${String(ci + 1).padStart(2, "0")}<span style="font-size:.35em"> / ${steps.length}</span></div><h2>${s[0]}</h2><p>${Q.render(s[1], fac(), wrapS)}</p>${s[2] ? `<button class="tbtn" data-t="${s[2]}" data-l="${s[0]}"><i class="ti ti-alarm"></i>Lancer ${dur(s[2])}</button>` : ""}`;
+  const { g, s } = steps[ci], t = tmS(s), li = Q.liens(cur, refS(s)).items;
+  $("#cB").innerHTML = `${g ? `<div class="g">${g}</div>` : ""}<div class="n">${String(ci + 1).padStart(2, "0")}<span style="font-size:.35em"> / ${steps.length}</span></div><h2>${s[0]}</h2><p>${Q.render(s[1], fac(), wrapS)}</p>${li.length ? `<ul class="ci">${li.map(x => `<li>${Q.render(x, fac(), wrapS)}</li>`).join("")}</ul>` : ""}${t ? `<button class="tbtn" data-t="${t}" data-l="${s[0]}"><i class="ti ti-alarm"></i>Lancer ${dur(t)}</button>` : ""}`;
   $("#cP").style.width = ((ci + 1) / steps.length * 100) + "%";
   $("#cPv").style.visibility = ci ? "visible" : "hidden";
   $("#cNx").innerHTML = ci < steps.length - 1 ? `Suivant <i class="ti ti-arrow-right"></i>` : `<i class="ti ti-check"></i> Terminé, bon appétit`;
