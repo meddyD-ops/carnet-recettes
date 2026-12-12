@@ -7,6 +7,50 @@
    img: null affiche un cadre "photo à venir". */
 window.RECETTES = [
 {
+  id: "boeuf-brocoli", titre: "Bœuf au brocoli",
+  sous: "Bavette saisie au wok, brocoli croquant, sauce d'huître et nouilles de blé",
+  cat: "Plats", cuisine: "Chine", tags: ["bœuf", "viande", "nouilles", "wok", "brocoli", "rapide"],
+  img: "img/boeuf-brocoli.jpg", pdf: "fiches/boeuf-brocoli.pdf",
+  portions: { n: 4, u: "parts" }, total: 45,
+  temps: [["30 min", "Préparation"], ["15 min", "Cuisson"]],
+  nutri: [750, 49, 28, 72, 7], nutriNote: "Par part, nouilles comprises. Estimation indicative avec de la bavette ; un peu plus gras avec de la basse-côte. Sans les nouilles : env. 480 kcal.",
+  avant: "Mets la viande 20 min au congélateur avant de l'émincer : elle se tranche beaucoup plus finement. Prépare tout (sauce, aromates, brocoli) avant d'allumer le wok, la cuisson va très vite.",
+  ingr: [
+    ["Bœuf mariné", ["{600 g} de bavette (ou de basse-côte)", "{30 ml} de sauce soja ({2 c. à soupe})", "{8 g} de maïzena ({1 c. à soupe})", "{15 ml} d'huile neutre ({1 c. à soupe})", "Poivre du moulin"]],
+    ["Sauce", ["{200 ml} de bouillon de bœuf non salé (ou d'eau)", "{60 ml} de sauce d'huître ({4 c. à soupe})", "{45 ml} de sauce soja, de préférence réduite en sel ({3 c. à soupe})", "{8 g} de sucre ({2 c. à café})", "{15 ml} d'huile de sésame grillé ({1 c. à soupe})", "{8 g} de maïzena ({1 c. à soupe})"]],
+    ["Légumes et aromates", ["{700 g} de brocoli frais (env. {2 tête|têtes})", "{4 gousse|gousses} d'ail", "{20 g} de gingembre frais (env. {3 cm})", "{4 oignon vert|oignons verts}"]],
+    ["Nouilles et finition", ["{300 g} de nouilles de blé asiatiques sèches", "{1 c. à café} d'huile de sésame grillé", "{30 ml} d'huile neutre ({2 c. à soupe}) pour le wok", "{1 c. à soupe} de graines de sésame"]]
+  ],
+  etapes: [
+    ["Mise en place", [
+      ["Émincer", "Taille la viande en tranches très fines (3 à 4 mm), bien perpendiculairement aux fibres : c'est ce qui la rend tendre, surtout avec la bavette ou la basse-côte."],
+      ["Mariner", "Mélange la viande avec la sauce soja, la maïzena, l'huile neutre et un bon tour de poivre. Laisse reposer au moins 15 min à température ambiante.", 900],
+      ["Sauce", "Dans un bol, fouette le bouillon, la sauce d'huître, la sauce soja, le sucre, l'huile de sésame et la maïzena."],
+      ["Brocoli", "Détache les fleurettes et coupe-les en 2 ou 4 selon leur taille. Pèle le pied et coupe-le en rondelles fines."],
+      ["Aromates", "Hache l'ail et le gingembre. Émince le blanc des oignons verts, coupe le vert en tronçons pour le dressage."]]],
+    ["Brocoli et nouilles", [
+      ["Blanchir", "Porte une grande casserole d'eau à ébullition, sans sel. Plonge le brocoli 4 min, puis sors-le avec une écumoire et égoutte-le bien. Garde l'eau.", 240],
+      ["Nouilles", "Fais cuire les nouilles dans la même eau, selon le temps indiqué sur le paquet. Garde un verre d'eau de cuisson, égoutte et mélange les nouilles avec l'huile de sésame pour qu'elles ne collent pas."]]],
+    ["Au wok", [
+      ["Saisir le bœuf", "Chauffe le wok à feu vif jusqu'à ce qu'il fume, avec la moitié de l'huile neutre. Saisis la moitié de la viande en une couche : 1 min sans toucher, puis 30 s en remuant. Réserve et recommence avec le reste.", 90],
+      ["Aromates", "Baisse à feu moyen-vif. Fais revenir l'ail, le gingembre et le blanc des oignons verts 30 s, sans les laisser brûler (ajoute un filet d'huile si le wok est sec)."],
+      ["Brocoli", "Ajoute le brocoli et fais-le sauter 2 min.", 120],
+      ["Sauce", "Remélange la sauce (la maïzena tombe au fond), verse-la et laisse frémir 1 min en remuant, jusqu'à ce qu'elle nappe la cuillère.", 60],
+      ["Assembler", "Remets le bœuf et son jus, puis les nouilles. Mélange 1 min sur le feu pour bien les enrober. Si c'est trop épais, détends avec un peu d'eau de cuisson."],
+      ["Servir", "Parsème de graines de sésame et du vert des oignons verts. Sers tout de suite."]]]
+  ],
+  astuces: [
+    "Ce qui change par rapport à la recette d'origine (Jow), d'après les avis : bœuf passé de 400 à 600 g, brocoli de 500 à 700 g, beaucoup plus de sauce pour enrober les nouilles, deux fois moins de maïzena par portion de sauce (elle rendait le plat gluant), eau du brocoli non salée (c'était trop salé), brocoli cuit plus longtemps (4 min + 2 min au wok au lieu de 2 min), huile neutre au lieu d'huile d'olive pour saisir, gingembre et oignons verts en plus.",
+    "Basse-côte : ça marche très bien, à condition de la trancher très finement contre les fibres et de bien la faire mariner. Elle est un peu plus grasse que la bavette.",
+    "Par fournées : 300 g de viande à la fois maximum. Trop d'un coup, le wok refroidit et la viande bout au lieu de saisir.",
+    "Sel : la sauce d'huître et la sauce soja sont déjà salées. Goûte avant d'ajouter quoi que ce soit.",
+    "Pour relever : un piment oiseau émincé ou une pincée de piment séché avec l'ail.",
+    "Brocoli plus ferme : 3 min dans l'eau au lieu de 4."
+  ],
+  source: "D'après la recette Jow « Bœuf au brocoli », adaptée avec les avis.",
+  avec: []
+},
+{
   id: "poulet-general-tao", titre: "Poulet du général Tao",
   sous: "Hauts de cuisse croustillants, sauce gingembre, ail et piment",
   cat: "Plats", cuisine: "Chine", tags: ["poulet", "viande", "friture", "friteuse", "épicé", "riz", "wok"],
