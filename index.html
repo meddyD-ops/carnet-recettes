@@ -132,9 +132,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 .stp li::before{content:counter(s);position:absolute;left:0;top:0;width:40px;height:40px;border-radius:14px;background:var(--sf2);display:grid;place-items:center;font:700 16px Unbounded,sans-serif}
 .stp li.ok{opacity:.45}
 .qv{font-weight:700;color:var(--limeink)}
-.si{display:flex;gap:7px;margin:8px 0 0!important;font-size:14px!important;line-height:1.5;color:var(--mu)}
-.si>i{font-size:15px;margin-top:2px;color:var(--limeink)}
-.si .it{display:inline-block}.si .dt{margin:0 7px;opacity:.6}
+.si{margin:8px 0 0!important;font-size:14px!important;line-height:1.5;color:var(--mu);overflow:hidden}
+.si>span{display:block;margin-left:-18px}
+.si .it{display:inline-block}.si .it::before{content:"·";display:inline-block;width:18px;text-align:center;opacity:.6}
 #cook .qv{color:var(--lime)}
 .stp li.ok::before{content:"✓";background:var(--lime);color:var(--onl)}
 .stp h3{font:700 16px Manrope,sans-serif;margin:0 0 4px}
@@ -278,7 +278,7 @@ function fiche(r) {
       </aside>
       <section class="sec"><h2>Préparation</h2>
         ${r.avant ? `<div class="avant"><b>Avant de commencer.</b> <span ${bx(r.avant, "s")}></span></div>` : ""}
-        ${r.etapes.map(g => `${g[0] ? `<div class="grp">${g[0]}</div>` : ""}<ol class="stp">${g[1].map(s => { const t = tmS(s), li = Q.liens(r, refS(s)).items; return `<li><h3>${s[0]}</h3><p ${bx(s[1], "s")}></p>${li.length ? `<p class="si"><i class="ti ti-basket" aria-hidden="true"></i><span>${li.map(x => `<span class="it" ${bx(x, "s")}></span>`).join(`<span class="dt">·</span>`)}</span></p>` : ""}${t ? `<button class="tbtn" data-t="${t}" data-l="${s[0]}"><i class="ti ti-alarm"></i>Minuteur ${dur(t)}</button>` : ""}</li>`; }).join("")}</ol>`).join("")}
+        ${r.etapes.map(g => `${g[0] ? `<div class="grp">${g[0]}</div>` : ""}<ol class="stp">${g[1].map(s => { const t = tmS(s), li = Q.liens(r, refS(s)).items; return `<li><h3>${s[0]}</h3><p ${bx(s[1], "s")}></p>${li.length ? `<p class="si"><span>${li.map(x => `<span class="it" ${bx(x, "s")}></span>`).join(" ")}</span></p>` : ""}${t ? `<button class="tbtn" data-t="${t}" data-l="${s[0]}"><i class="ti ti-alarm"></i>Minuteur ${dur(t)}</button>` : ""}</li>`; }).join("")}</ol>`).join("")}
         ${r.astuces.length ? `<div class="tips"><h2>Bon à savoir</h2><ul>${r.astuces.map(a => `<li ${bx(a, "s")}></li>`).join("")}</ul></div>` : ""}
         ${r.source ? `<p class="src">${r.source}</p>` : ""}
         ${avec.length ? `<h2 style="margin-top:30px">Va avec</h2><div class="avec">${avec.map(id => `<a class="mini" href="#${id}"><div class="im">${by[id].img ? `<img src="${by[id].img}" alt="" loading="lazy">` : ph(" ")}</div><b>${by[id].titre}</b></a>`).join("")}</div>` : ""}
