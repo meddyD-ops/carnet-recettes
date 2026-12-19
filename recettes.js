@@ -11,6 +11,47 @@
    "mot={1 orange|oranges} (jus)" = libellé imposé). node outils/test_qte.js vérifie tout. */
 window.RECETTES = [
 {
+  id: "choucroute", titre: "Choucroute garnie express",
+  sous: "Version rapide en cocotte : choucroute au riesling, palette, poitrine fumée, Morteau et saucisses",
+  cat: "Plats", cuisine: "France", tags: ["choucroute", "porc", "cocotte", "saucisses", "viande", "mijoté", "pommes de terre", "hiver"],
+  img: "img/choucroute.jpg", pdf: "fiches/choucroute.pdf",
+  portions: { n: 4, u: "parts" }, total: 85,
+  temps: [["15 min", "Préparation"], ["45 min", "Mijotage"], ["25 min", "Saucisses"]],
+  nutri: [950, 51, 70, 28, 8], nutriNote: "Par part, avec les pommes de terre, Morteau comptée à environ 300 g. Estimation indicative.",
+  ingr: [
+    ["Choucroute", ["{1 kg} de choucroute cuite au riesling", "{1 oignon|oignons} émincé{|s}", "{2 gousse|gousses} d'ail écrasée{|s}", "{1 c. à soupe} de graisse de canard (ou saindoux)", "{#10 baie|baies} de genièvre légèrement concassée{|s}", "{0.5 c. à café} de poivre concassé", "{2 feuille|feuilles} de laurier", "{150 ml} de vin blanc sec (riesling)", "{100 ml} de bouillon"]],
+    ["Viandes", ["{300 g} de palette demi-sel", "{350 g} de poitrine fumée, en tranches épaisses", "{#2 saucisse|saucisses} de Francfort", "{#2 saucisse|saucisses} de Strasbourg", "{#1 saucisse|saucisses} de Morteau cuite{|s}"]],
+    ["Pour servir", ["{350 g} de pommes de terre à chair ferme", "Moutarde forte", "Cornichons"]]
+  ],
+  etapes: [
+    ["Préparation", [
+      ["Blanchir la palette (5 min)", "Coupe la palette en tranches de 2 cm. Mets-les dans une casserole d'eau froide, porte à ébullition et laisse frémir 5 min. Égoutte et goûte un bout : si c'est encore très salé, recommence une fois avec de l'eau neuve.", 300, ["palette"]],
+      ["Goûter la choucroute", "Goûte la choucroute : elle est déjà cuite au riesling, inutile de la rincer sauf si elle est trop salée ou trop acide. Égoutte-la très bien.", ["choucroute"]],
+      ["Faire suer les oignons (5 à 7 min)", "Dans une cocotte, fais fondre la graisse de canard et fais suer les oignons à feu moyen, sans coloration.", 360, ["graisse", "oignon"]],
+      ["Ajouter l'ail (1 min)", "Ajoute l'ail et remue 1 min, sans le colorer.", 60, ["gousse"]]]],
+    ["Cuisson en cocotte", [
+      ["Monter la cocotte", "Mets la palette et la poitrine au fond, sur les oignons. Ajoute la moitié de la choucroute, le genièvre, le poivre et le laurier, puis le reste de la choucroute.", ["poitrine", "genievre", "poivre", "laurier"]],
+      ["Mouiller", "Verse le vin et le bouillon, sans recouvrir entièrement la choucroute. Porte à frémissement.", ["vin", "bouillon"]],
+      ["Mijoter à couvert (45 min)", "Couvre et laisse mijoter à feu doux. Vérifie à mi-cuisson : si ça attache, ajoute un peu de bouillon. La palette doit être tendre et cuite à cœur.", 2700],
+      ["Ajouter la Morteau (15 min)", "Enfonce la Morteau entière dans la choucroute, recouvre et poursuis à feu doux. Lance les pommes de terre au même moment.", 900, ["morteau"]],
+      ["Cuire les pommes de terre (20 à 25 min)", "Cuis les pommes de terre épluchées dans l'eau salée, départ à froid, jusqu'à ce qu'un couteau rentre facilement.", 1350, ["pommes"]],
+      ["Ajouter les saucisses (10 min)", "Pose les saucisses de Francfort et de Strasbourg sur la choucroute pour les 10 dernières minutes. S'il reste beaucoup de jus, laisse le couvercle entrouvert pour concentrer.", 600, ["francfort", "strasbourg"]],
+      ["Servir", "Coupe la palette, la poitrine et la Morteau en tranches. Sers avec les pommes de terre, la moutarde et les cornichons."]]]
+  ],
+  astuces: [
+    "Version au four, plus fondante : dessale la palette entière 2 h à l'eau froide, puis 1 h 15 à 180 °C à couvert et 20 à 30 min découvert, saucisses à la fin.",
+    "La recette d'origine part d'une choucroute crue avec beaucoup de vin. Ta choucroute est déjà cuite au riesling : d'où la petite quantité de vin ici.",
+    "Pas de sel : palette demi-sel, poitrine fumée et saucisses salent déjà largement le plat.",
+    "Saucisses à la fin : elles sont précuites. Trop longtemps, le boyau éclate et la chair sèche.",
+    "La veille, c'est encore meilleur : réchauffe doucement à couvert, puis quelques minutes découvert. Ajoute les saucisses au réchauffage.",
+    "Congélation : oui pour la choucroute et la palette ; les saucisses perdent en texture, ajoute-les au réchauffage.",
+    "Trop acide : plus de pommes de terre et de moutarde au service ; la prochaine fois, un peu plus de bouillon et un peu moins de vin.",
+    "Graisse de canard : saindoux, gras de bacon ou beurre (moins fumé). Genièvre : carvi ({0.5 c. à café}), ou rien. Vin blanc : bouillon seul au besoin."
+  ],
+  source: "D'après Chef Dumas (micheldumas.com), quantités adaptées par Meddy à ses achats. Photo : La Cuisine d'Annie.",
+  avec: []
+},
+{
   id: "nouilles-dan-dan", titre: "Nouilles complètes au bœuf haché façon Dan Dan",
   sous: "Avec du pak choï et des cacahuètes, sauce au beurre de cacahuète",
   cat: "Plats", cuisine: "Asie", tags: ["bœuf", "nouilles", "épicé", "rapide", "cacahuète", "pak choï", "viande", "dan dan"],
