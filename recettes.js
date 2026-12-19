@@ -14,7 +14,7 @@ window.RECETTES = [
   id: "choucroute", titre: "Choucroute garnie express",
   sous: "Version rapide en cocotte : choucroute au riesling, palette, poitrine fumée, Morteau et saucisses",
   cat: "Plats", cuisine: "France", tags: ["choucroute", "porc", "cocotte", "saucisses", "viande", "mijoté", "pommes de terre", "hiver"],
-  img: "img/choucroute.jpg", pdf: "fiches/choucroute.pdf",
+  img: "img/choucroute.jpeg", pdf: "fiches/choucroute.pdf",
   portions: { n: 4, u: "parts" }, total: 85,
   temps: [["15 min", "Préparation"], ["45 min", "Mijotage"], ["25 min", "Saucisses"]],
   nutri: [950, 51, 70, 28, 8], nutriNote: "Par part, avec les pommes de terre, Morteau comptée à environ 300 g. Estimation indicative.",
