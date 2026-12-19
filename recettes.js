@@ -14,7 +14,7 @@ window.RECETTES = [
   id: "nouilles-dan-dan", titre: "Nouilles complètes au bœuf haché façon Dan Dan",
   sous: "Avec du pak choï et des cacahuètes, sauce au beurre de cacahuète",
   cat: "Plats", cuisine: "Chine", tags: ["bœuf", "nouilles", "épicé", "rapide", "cacahuète", "pak choï", "viande", "dan dan"],
-  img: "img/nouilles-dan-dan.jpg", pdf: "fiches/nouilles-dan-dan.pdf",
+  img: "img/IMG_2332.jpeg", pdf: "fiches/nouilles-dan-dan.pdf",
   portions: { n: 4, u: "parts" }, total: 30,
   temps: [["25 à 35 min", "À table"], ["15 min", "Préparation"], ["10 min", "Cuisson"]],
   nutri: [799, 37, 42, 69, 8], nutriNote: "Par part, valeurs de la fiche HelloFresh d'origine, à prendre comme indicatives avec les quantités adaptées.",
