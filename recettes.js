@@ -11,6 +11,41 @@
    "mot={1 orange|oranges} (jus)" = libellé imposé). node outils/test_qte.js vérifie tout. */
 window.RECETTES = [
 {
+  id: "nouilles-dan-dan", titre: "Nouilles complètes au bœuf haché façon Dan Dan",
+  sous: "Avec du pak choï et des cacahuètes, sauce au beurre de cacahuète",
+  cat: "Plats", cuisine: "Chine", tags: ["bœuf", "nouilles", "épicé", "rapide", "cacahuète", "pak choï", "viande", "dan dan"],
+  img: "img/nouilles-dan-dan.jpg", pdf: "fiches/nouilles-dan-dan.pdf",
+  portions: { n: 4, u: "parts" }, total: 30,
+  temps: [["25 à 35 min", "À table"], ["15 min", "Préparation"], ["10 min", "Cuisson"]],
+  nutri: [799, 37, 42, 69, 8], nutriNote: "Par part, valeurs de la fiche HelloFresh d'origine, à prendre comme indicatives avec les quantités adaptées.",
+  ingr: [
+    ["Nouilles et légumes", ["{300 g} de nouilles de blé complet", "{2 pied|pieds} de pak choï", "{2 petit oignon|petits oignons}", "{2 gousse|gousses} d'ail", "{2 cm} de gingembre frais", "{0.5 piment|piments}", "{20 g} de cacahuètes non salées"]],
+    ["Viande et cuisson", ["{400 g} de viande hachée de bœuf", "{4 c. à soupe} d'huile de tournesol"]],
+    ["Sauce et épices", ["{4 c. à soupe} de beurre de cacahuète", "{40 ml} de sauce soja", "{4 c. à café} de vinaigre balsamique noir", "{1 c. à café} de sucre", "{1 c. à café} de coriandre moulue", "Poivre et sel"]]
+  ],
+  etapes: [
+    ["Coupe, tranche, cisèle", [
+      ["Eau des nouilles", "Porte à ébullition une casserole d'eau généreusement salée pour les nouilles."],
+      ["Aromates", "Cisèle finement l'ail et les oignons. Râpe le gingembre, puis épépine et cisèle le piment (ça pique ! Dose-le selon ton goût). Concasse les cacahuètes.", ["gousse", "oignon", "gingembre", "piment", "salees"]],
+      ["Pak choï", "Retire la base dure du pak choï, réserve un peu de ses feuilles vertes pour le dressage et cisèle-les finement. Coupe le reste du pak choï en petits morceaux.", ["pak"]]]],
+    ["La poêle prend le relais", [
+      ["Sauce", "Dans un bol, mets le beurre de cacahuète, le vinaigre balsamique noir, le sucre et la moitié de la sauce soja ({20 ml}). Mélange bien.", ["beurre", "vinaigre", "sucre", "soja={20 ml} de sauce soja"]],
+      ["Ail et épices", "Fais chauffer l'huile de tournesol dans une poêle ou une sauteuse à feu moyen-vif. Fais revenir le piment, l'ail et la coriandre moulue 1 à 2 min. Attention : l'huile ne doit pas être trop chaude (pas de fumée), sinon l'ail brûle et devient amer. Baisse un peu le feu si besoin avant de l'ajouter.", 90, ["tournesol", "coriandre"]]]],
+    ["C'est du tout cuit", [
+      ["Bœuf et pak choï", "À feu vif, ajoute dans la poêle le bœuf, le gingembre, le reste de sauce soja ({20 ml}), les oignons et les morceaux de pak choï. Fais griller 4 à 5 min, jusqu'à ce que le bœuf soit cuit à cœur. Écrase la viande avec une spatule pour bien l'émietter.", 270, ["viande"]],
+      ["Nouilles", "Pendant ce temps, mets les nouilles dans l'eau bouillante et fais-les cuire 3 à 4 min. Pendant la cuisson, délie-les avec deux fourchettes et prélève 2 à 3 c. à soupe d'eau de cuisson par personne, à ajouter au bol de sauce. Mélange.", 210, ["nouilles"]],
+      ["Égoutter", "Égoutte les nouilles et rince-les sous l'eau chaude pour qu'elles ne collent pas."]]],
+    ["Sur la route des saveurs", [
+      ["Servir", "Répartis les nouilles dans des assiettes creuses ou de grands bols. Verse la sauce par-dessus, puis dispose le bœuf grillé et le pak choï sur les nouilles. Parsème du vert de pak choï ciselé et des cacahuètes. Mélange bien le tout avant de déguster !"]]]
+  ],
+  astuces: [
+    "L'ail brûle très vite dans une huile trop chaude : il devient noir et amer en quelques secondes. Ajoute-le dès que l'huile est chaude mais avant qu'elle fume.",
+    "Ajustements par rapport à la fiche HelloFresh : coriandre ramenée à {1 c. à café}, beurre de cacahuète mesuré en cuillères ({4 c. à soupe}), {400 g} de viande hachée, petits oignons, {2 cm} de gingembre, {40 ml} de sauce soja et {20 g} de cacahuètes."
+  ],
+  source: "D'après la fiche HelloFresh n° 324 (semaine 51, 2026), quantités adaptées.",
+  avec: []
+},
+{
   id: "boeuf-brocoli", titre: "Bœuf au brocoli",
   sous: "Bavette saisie au wok, brocoli croquant, sauce d'huître et nouilles de blé",
   cat: "Plats", cuisine: "Chine", tags: ["bœuf", "viande", "nouilles", "wok", "brocoli", "rapide"],
