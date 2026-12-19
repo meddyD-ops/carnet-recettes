@@ -40,7 +40,7 @@ window.RECETTES = [
   ],
   astuces: [
     "L'ail brûle très vite dans une huile trop chaude : il devient noir et amer en quelques secondes. Ajoute-le dès que l'huile est chaude mais avant qu'elle fume.",
-    "Ajustements par rapport à la fiche HelloFresh : coriandre ramenée à {1 c. à café}, beurre de cacahuète mesuré en cuillères ({4 c. à soupe}), {400 g} de viande hachée, petits oignons, {2 cm} de gingembre, {40 ml} de sauce soja et {20 g} de cacahuètes."
+    "Ajustements par rapport à la fiche HelloFresh : coriandre ramenée à {1 c. à café} au lieu de {3}."
   ],
   source: "D'après la fiche HelloFresh n° 324 (semaine 51, 2026), quantités adaptées.",
   avec: []
