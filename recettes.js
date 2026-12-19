@@ -13,7 +13,7 @@ window.RECETTES = [
 {
   id: "nouilles-dan-dan", titre: "Nouilles complètes au bœuf haché façon Dan Dan",
   sous: "Avec du pak choï et des cacahuètes, sauce au beurre de cacahuète",
-  cat: "Plats", cuisine: "Chine", tags: ["bœuf", "nouilles", "épicé", "rapide", "cacahuète", "pak choï", "viande", "dan dan"],
+  cat: "Plats", cuisine: "Asie", tags: ["bœuf", "nouilles", "épicé", "rapide", "cacahuète", "pak choï", "viande", "dan dan"],
   img: "img/IMG_2332.jpeg", pdf: "fiches/nouilles-dan-dan.pdf",
   portions: { n: 4, u: "parts" }, total: 30,
   temps: [["25 à 35 min", "À table"], ["15 min", "Préparation"], ["10 min", "Cuisson"]],
@@ -48,7 +48,7 @@ window.RECETTES = [
 {
   id: "boeuf-brocoli", titre: "Bœuf au brocoli",
   sous: "Bavette saisie au wok, brocoli croquant, sauce d'huître et nouilles de blé",
-  cat: "Plats", cuisine: "Chine", tags: ["bœuf", "viande", "nouilles", "wok", "brocoli", "rapide"],
+  cat: "Plats", cuisine: "Asie", tags: ["bœuf", "viande", "nouilles", "wok", "brocoli", "rapide"],
   img: "img/IMG_2294.jpeg", pdf: "fiches/boeuf-brocoli.pdf",
   portions: { n: 4, u: "parts" }, total: 45,
   temps: [["30 min", "Préparation"], ["15 min", "Cuisson"]],
@@ -92,7 +92,7 @@ window.RECETTES = [
 {
   id: "poulet-general-tao", titre: "Poulet du général Tao",
   sous: "Hauts de cuisse croustillants, sauce gingembre, ail et piment",
-  cat: "Plats", cuisine: "Chine", tags: ["poulet", "viande", "friture", "friteuse", "épicé", "riz", "wok"],
+  cat: "Plats", cuisine: "Asie", tags: ["poulet", "viande", "friture", "friteuse", "épicé", "riz", "wok"],
   img: "img/IMG_2278.webp", pdf: "fiches/poulet_du_general_tao.pdf",
   portions: { n: 4, u: "parts" }, total: 40,
   temps: [["20 min", "Préparation"], ["3-4 + 1-2 min", "Friture"], ["15 min + repos", "Riz"]],
@@ -227,7 +227,7 @@ window.RECETTES = [
 {
   id: "curry-vert", titre: "Curry vert de crevettes",
   sous: "Version relevée, avec poivron et courgette",
-  cat: "Plats", cuisine: "Thaïlande", tags: ["crevettes", "coco", "épicé", "riz"],
+  cat: "Plats", cuisine: "Asie", tags: ["crevettes", "coco", "épicé", "riz"],
   img: "img/curry-vert.jpg", pdf: "fiches/curry-vert.pdf",
   portions: { n: 4, u: "parts", note: "avec du riz basmati" }, total: 35,
   temps: [["35 min", "Préparation"]],
