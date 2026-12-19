@@ -24,7 +24,8 @@
 :root[data-accent=terra]{--lime:#EC7E5E;--limeink:light-dark(#A8462C,#EC7E5E);--pim:#7FBF95;--onl:#2A1209}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%;touch-action:manipulation}
+button,a,label,input,select,textarea,summary,[role=button]{touch-action:manipulation}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
 h1,h2,h3{font-family:Unbounded,system-ui,sans-serif;font-weight:700;line-height:1.08;margin:0;text-wrap:balance}
 button{font:inherit;color:inherit;cursor:pointer}
