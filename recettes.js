@@ -11,7 +11,7 @@
    "mot={1 orange|oranges} (jus)" = libellé imposé). node outils/test_qte.js vérifie tout. */
 window.RECETTES = [
 {
-  id: "choucroute", titre: "Choucroute garnie express",
+  id: "choucroute", titre: "Choucroute garnie",
   sous: "Version rapide en cocotte : choucroute au riesling, palette, poitrine fumée, Morteau et saucisses",
   cat: "Plats", cuisine: "France", tags: ["choucroute", "porc", "cocotte", "saucisses", "viande", "mijoté", "pommes de terre", "hiver"],
   img: "img/choucroute.jpeg", pdf: "fiches/choucroute.pdf",
