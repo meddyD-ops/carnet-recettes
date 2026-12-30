@@ -19,13 +19,13 @@ window.RECETTES = [
   temps: [["35 min", "Préparation"], ["3 h", "Four"], ["20 min", "Sauce et poêlée"]],
   nutri: [740, 52, 51, 14, 4], nutriNote: "Par part, sans la purée ni la polenta. Estimation indicative.",
   ingr: [
-    ["Viande et braisage", ["{1150 g} d'épaule d'agneau désossée", "Ficelle de cuisine", "{2 c. à soupe} d'huile", "{1 oignon|oignons} en petits dés", "{2 carotte|carottes} en petits dés", "{1 branche|branches} de céleri en petits dés", "{4 gousse|gousses} d'ail écrasée{|s}", "{1 c. à soupe} de concentré de tomate", "{400 ml} de vin rouge sec (côtes-du-rhône)", "{300 ml} de fond de volaille léger ({2 c. à café} rases de poudre)", "{20 g} de cèpes séchés", "{250 ml} d'eau chaude", "{3 branche|branches} de thym", "{2 feuille|feuilles} de laurier", "Sel, poivre"]],
-    ["Poêlée", ["{200 g} de chanterelles", "{200 g} de pleurotes", "{1 échalote|échalotes} ciselée{|s}", "{2 c. à soupe} d'huile", "{30 g} de beurre", "{2 c. à soupe} de persil haché"]],
+    ["Viande et braisage", ["{1150 g} d'épaule d'agneau désossée", "Ficelle de cuisine", "{2 c. à soupe} d'huile", "{1 oignon|oignons} en petits dés", "{2 carotte|carottes} en petits dés", "{1 branche|branches} de céleri en petits dés", "{4 gousse|gousses} d'ail écrasée{|s}", "{1 c. à soupe} de concentré de tomate", "{400 ml} de vin rouge sec (côtes-du-rhône)", "{300 ml} de fond de volaille léger ({2 c. à café} rases de poudre)", "{30 g} de cèpes séchés (ou mélange aux cèpes)", "{250 ml} d'eau chaude", "{3 branche|branches} de thym", "{2 feuille|feuilles} de laurier", "Sel, poivre"]],
+    ["Poêlée", ["{250 g} de chanterelles", "{250 g} de pleurotes", "{1 échalote|échalotes} ciselée{|s}", "{2 c. à soupe} d'huile", "{30 g} de beurre", "{2 c. à soupe} de persil haché"]],
     ["Finition", ["{15 g} de beurre froid", "Purée maison ou polenta crémeuse"]]
   ],
   etapes: [
     ["Préparation", [
-      ["Réhydrater les cèpes (20 min)", "Mets les cèpes dans l'eau chaude. Presse-les, puis filtre l'eau dans un filtre à café et garde-la.", 1200, ["cepes", "eau chaude"]],
+      ["Réhydrater les cèpes (20 min)", "Mets les cèpes dans l'eau chaude, juste couverts. Presse-les, puis filtre l'eau dans un filtre à café et garde-la.", 1200, ["cepes", "eau chaude"]],
       ["Ficeler et dorer l'épaule (12 à 15 min)", "Replie l'épaule sur elle-même et ficelle-la sans trop serrer. Sale légèrement et poivre. Dans la cocotte, dore-la entière dans l'huile sur toutes les faces. Réserve.", 810, ["epaule", "0:huile"]],
       ["Faire revenir les légumes (6 à 8 min)", "Dans la même cocotte, fais revenir l'oignon, les carottes et le céleri. Ajoute ensuite l'ail et le concentré, et remue 1 min.", 420, ["oignon", "carotte", "celeri", "gousse", "concentre"]],
       ["Réduire le vin", "Verse le vin, gratte les sucs et laisse réduire de moitié.", ["vin"]]]],
