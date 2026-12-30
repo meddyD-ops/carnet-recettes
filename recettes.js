@@ -30,7 +30,7 @@ window.RECETTES = [
       ["Faire revenir les légumes (6 à 8 min)", "Dans la même cocotte, fais revenir l'oignon, les carottes et le céleri. Ajoute ensuite l'ail et le concentré, et remue 1 min.", 420, ["oignon", "carotte", "celeri", "gousse", "concentre"]],
       ["Réduire le vin", "Verse le vin, gratte les sucs et laisse réduire de moitié.", ["vin"]]]],
     ["Cuisson au four", [
-      ["Mouiller", "Préchauffe le four à 160 °C. Délaie la poudre de fond dans un peu d'eau froide, puis complète avec de l'eau chaude. Ajoute le fond, les cèpes, leur eau, le thym, le laurier et la viande, et remue bien le fond de la cocotte. Arrête-toi à mi-hauteur de la viande, même s'il reste du liquide. Porte à frémissement.", ["fond={300 ml} de fond de volaille", "thym", "laurier"]],
+      ["Mouiller", "Préchauffe le four à 160 °C. Délaie la poudre de fond dans un peu d'eau froide, puis complète avec de l'eau chaude. Pose la viande sur les légumes, côté gras vers le haut, puis mets autour les cèpes, le thym et le laurier. Verse toute l'eau des cèpes, puis le fond petit à petit : arrête-toi quand le liquide arrive à mi-hauteur de la viande. S'il reste du fond, garde-le pour la sauce. Porte à frémissement.", ["fond={300 ml} de fond de volaille", "thym", "laurier"]],
       ["Braiser à couvert (2 h 30)", "Enfourne à couvert. Retourne l'épaule à mi-cuisson et commence à tester vers 2 h.", 9000],
       ["Colorer à découvert (30 min)", "Découvre et poursuis la cuisson. C'est prêt quand la fourchette entre et tourne sans forcer (environ 95 °C à cœur).", 1800]]],
     ["Sauce et poêlée", [
