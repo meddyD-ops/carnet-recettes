@@ -11,6 +11,44 @@
    "mot={1 orange|oranges} (jus)" = libellé imposé). node outils/test_qte.js vérifie tout. */
 window.RECETTES = [
 {
+  id: "souris-agneau-cepes", titre: "Souris d'agneau aux cèpes",
+  sous: "Braisées au vin rouge en cocotte au four, avec une poêlée de champignons",
+  cat: "Plats", cuisine: "France", tags: ["agneau", "champignons", "four", "cocotte", "cèpes", "viande", "mijoté", "vin rouge", "hiver"],
+  img: null, pdf: "fiches/souris-agneau-cepes.pdf",
+  portions: { n: 4, u: "parts" }, total: 230,
+  temps: [["35 min", "Préparation"], ["3 h", "Four"], ["15 min", "Sauce et poêlée"]],
+  nutri: [680, 54, 43, 14, 4], nutriNote: "Par part, sans la purée ni la polenta. Estimation indicative.",
+  ingr: [
+    ["Viande et braisage", ["{#4 souris|souris} d'agneau (environ 400 g pièce)", "{2 c. à soupe} d'huile", "{1 oignon|oignons} en petits dés", "{2 carotte|carottes} en petits dés", "{1 branche|branches} de céleri en petits dés", "{4 gousse|gousses} d'ail écrasée{|s}", "{1 c. à soupe} de concentré de tomate", "{400 ml} de vin rouge sec (côtes-du-rhône)", "{300 ml} de fond d'agneau ou de veau peu salé", "{20 g} de cèpes séchés", "{250 ml} d'eau chaude", "{3 branche|branches} de thym", "{2 feuille|feuilles} de laurier", "Sel, poivre"]],
+    ["Poêlée", ["{200 g} de pleurotes", "{200 g} de champignons bruns de Paris ou de girolles", "{1 échalote|échalotes} ciselée{|s}", "{1 c. à soupe} d'huile", "{30 g} de beurre", "{2 c. à soupe} de persil haché"]],
+    ["Finition", ["{15 g} de beurre froid", "Purée maison ou polenta crémeuse"]]
+  ],
+  etapes: [
+    ["Préparation", [
+      ["Réhydrater les cèpes (20 min)", "Mets les cèpes dans l'eau chaude. Presse-les, puis filtre l'eau dans un filtre à café et garde-la.", 1200, ["cepes", "eau chaude"]],
+      ["Dorer les souris (10 à 15 min)", "Sale et poivre les souris. Dans la cocotte, dore-les dans l'huile sur toutes les faces. Réserve.", 750, ["souris", "0:huile"]],
+      ["Faire revenir les légumes (6 à 8 min)", "Dans la même cocotte, fais revenir l'oignon, les carottes et le céleri. Ajoute ensuite l'ail et le concentré, et remue 1 min.", 420, ["oignon", "carotte", "celeri", "gousse", "concentre"]],
+      ["Réduire le vin", "Verse le vin, gratte les sucs et laisse réduire de moitié.", ["vin"]]]],
+    ["Cuisson au four", [
+      ["Mouiller", "Préchauffe le four à 160 °C. Ajoute le fond, les cèpes, leur eau, le thym, le laurier et la viande. Le liquide doit arriver à mi-hauteur, aux 2/3 maximum. Porte à frémissement.", ["fond={300 ml} de fond d'agneau ou de veau", "thym", "laurier"]],
+      ["Braiser à couvert (2 h 30)", "Enfourne à couvert. Retourne les souris à mi-cuisson et commence à tester vers 2 h.", 9000],
+      ["Colorer à découvert (30 min)", "Découvre et poursuis la cuisson. C'est prêt quand la fourchette entre et tourne sans forcer (environ 95 °C à cœur).", 1800]]],
+    ["Sauce et poêlée", [
+      ["Finir la sauce", "Garde les souris au chaud, couvertes. Filtre le jus, récupère les cèpes et dégraisse. Réduis jusqu'à ce que la sauce nappe la cuillère, puis ajoute le beurre froid hors du feu. Goûte et sale seulement là.", ["froid"]],
+      ["Poêler les champignons (6 à 8 min)", "Dans une poêle très chaude avec l'huile, dore les champignons en deux fois. Baisse le feu, ajoute le beurre et l'échalote, et poursuis 2 min. Sale, puis ajoute le persil.", 420, ["pleurotes", "champignons={200 g} de bruns ou de girolles", "1:huile", "echalote", "1:beurre", "persil"]],
+      ["Servir", "Remets les cèpes dans la sauce, nappe les souris et dépose la poêlée dessus au dernier moment. Sers avec la purée ou la polenta."]]]
+  ],
+  astuces: [
+    "La veille, c'est encore meilleur : va jusqu'à la fin de la cuisson au four, filtre le jus chaud et récupère les cèpes. Remets la viande et les cèpes dans le jus non réduit, laisse tiédir, puis mets au frigo à couvert dans les 2 h.",
+    "Le jour même : retire la graisse figée, porte à frémissement, puis réchauffe 35 à 45 min à 160 °C à couvert, jusqu'à ce que ce soit bien chaud à l'os. Réduis alors la sauce (10 à 15 min) et fais la poêlée en même temps.",
+    "Le temps dépend de la taille : souris de 300 g, 2 h à 2 h 30 ; de 500 g, jusqu'à 3 h 30. Si ça résiste, recouvre et teste toutes les 20 à 30 min.",
+    "Girolles surgelées : poêle-les à part, sans décongélation, jusqu'à évaporation de l'eau.",
+    "Sauce trop liquide : {1 c. à café} de maïzena délayée dans un peu d'eau froide, puis un bouillon."
+  ],
+  source: "Recette composée avec Claude, inspirée de Daring Gourmet (daringgourmet.com).",
+  avec: []
+},
+{
   id: "choucroute", titre: "Choucroute garnie",
   sous: "Version rapide en cocotte : choucroute au riesling, palette, poitrine fumée, Morteau et saucisses",
   cat: "Plats", cuisine: "France", tags: ["choucroute", "porc", "cocotte", "saucisses", "viande", "mijoté", "pommes de terre", "hiver"],
