@@ -14,7 +14,7 @@ window.RECETTES = [
   id: "souris-agneau-cepes", titre: "Souris d'agneau aux cèpes",
   sous: "Braisées au vin rouge en cocotte au four, avec une poêlée de champignons",
   cat: "Plats", cuisine: "France", tags: ["agneau", "champignons", "four", "cocotte", "cèpes", "viande", "mijoté", "vin rouge", "hiver"],
-  img: null, pdf: "fiches/souris-agneau-cepes.pdf",
+  img: "img/souris-agneau-cepes.jpg", pdf: "fiches/souris-agneau-cepes.pdf",
   portions: { n: 4, u: "parts" }, total: 230,
   temps: [["35 min", "Préparation"], ["3 h", "Four"], ["15 min", "Sauce et poêlée"]],
   nutri: [680, 54, 43, 14, 4], nutriNote: "Par part, sans la purée ni la polenta. Estimation indicative.",
@@ -45,7 +45,7 @@ window.RECETTES = [
     "Girolles surgelées : poêle-les à part, sans décongélation, jusqu'à évaporation de l'eau.",
     "Sauce trop liquide : {1 c. à café} de maïzena délayée dans un peu d'eau froide, puis un bouillon."
   ],
-  source: "Recette composée avec Claude, inspirée de Daring Gourmet (daringgourmet.com).",
+  source: "Recette composée avec Claude, inspirée de Daring Gourmet (daringgourmet.com). Photo d'illustration.",
   avec: []
 },
 {
